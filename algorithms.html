@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <script src="analytics-consent.shared.js?v=6"></script>
+    <script src="google-tag-manager.shared.js?v=20261027-1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="page-zoom-lock.shared.js?v=2"></script>
+    <title>Практика алгоритмов для автоматизаторов — задачи с решениями | QAtoDev</title>
+    <meta name="description" content="Задачи по алгоритмам для автоматизаторов: условие, начальные данные, шаблон кода и готовое решение. Подойдёт под любой язык программирования.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="QAtoDev">
+    <meta property="og:url" content="https://qatodev.ru/algorithms.html">
+    <meta property="og:title" content="Практика алгоритмов для автоматизаторов — задачи с решениями | QAtoDev">
+    <meta property="og:description" content="Задачи по алгоритмам для автоматизаторов: условие, начальные данные, шаблон кода и готовое решение. Подойдёт под любой язык программирования.">
+    <meta property="og:image" content="https://qatodev.ru/img/QAtoDev_PageIcon.png">
+    <meta property="og:image:width" content="1000">
+    <meta property="og:image:height" content="1000">
+    <meta property="og:image:alt" content="QAtoDev — практика алгоритмов для автоматизаторов">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light') {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+            try {
+                if (localStorage.getItem('algo-ide-hint-dismissed-v1') === '1') {
+                    document.documentElement.dataset.algoIdeHintDismissed = 'true';
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <script src="auth.bootstrap.shared.js?v=8.9.7"></script>
+    <link rel="stylesheet" href="header.css?v=8.9.48">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="algorithms.css?v=17">
+    <link rel="icon" href="img/QAtoDev_small_main.png" sizes="100x100" type="image/png">
+    <script src="favicon.shared.js?v=1"></script>
+    <script src="metrika.shared.js?v=20261027-1"></script>
+    <link rel="canonical" href="https://qatodev.ru/algorithms.html">
+</head>
+<body class="algo-page-body">
+<script src="site-header.shared.js?v=4"></script>
+
+<main class="algo-page">
+    <header class="algo-head">
+        <h1 class="algo-title">Практика: Алгоритмы</h1>
+        <p class="algo-intro">Задачи по алгоритмам для автоматизаторов. Подойдут под любой язык: внутри — условие, начальные данные, шаблон кода и готовое решение.</p>
+    </header>
+
+    <aside class="algo-ide-hint" aria-label="Где писать код">
+        <button class="algo-ide-hint__close" type="button" aria-label="Закрыть подсказку" title="Закрыть подсказку">×</button>
+        <strong>Где писать код</strong>
+        <p>Решайте задачи в редакторе на компьютере: так вы привыкнете запускать и исправлять код.</p>
+        <a href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener noreferrer">Java — IntelliJ IDEA <span aria-hidden="true">↗</span></a>
+        <a href="https://code.visualstudio.com/Download" target="_blank" rel="noopener noreferrer">Python — VS Code <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <div class="algo-filters" id="algo-filters" role="group" aria-label="Фильтр по сложности">
+        <button type="button" class="algo-filter is-active" data-level="all" aria-pressed="true">Все</button>
+        <button type="button" class="algo-filter" data-level="newbie" aria-pressed="false">Новичок</button>
+        <button type="button" class="algo-filter" data-level="easy" aria-pressed="false">Лёгкие</button>
+        <button type="button" class="algo-filter" data-level="medium" aria-pressed="false">Средние</button>
+    </div>
+
+    <div class="algo-panel">
+        <div id="algo-list"></div>
+        <p class="algo-empty" id="algo-empty">В этой категории пока нет задач.</p>
+    </div>
+
+    <p class="algo-note">
+        <strong>Как пользоваться:</strong> раскройте задачу, выберите язык, скопируйте шаблон с условием и начальными данными, затем при необходимости покажите решение.
+        Код уже обёрнут в готовый шаблон для выбранного языка.
+    </p>
+</main>
+
+<footer class="qatodev">
+    <p>&copy; <span class="footer-year" data-footer-year></span> QAtoDev</p>
+</footer>
+
+<script>
+    (function() {
+      const root = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        root.setAttribute('data-theme', saved);
+        btn.classList.toggle('active', saved === 'dark');
+      }
+
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        btn.classList.toggle('active', next === 'dark');
+      });
+    })();
+</script>
+
+<script src="algorithms-data.js?v=4"></script>
+<script src="algorithms.js?v=9"></script>
+<script src="header.js?v=8.9.45"></script>
+</body>
+</html>
