@@ -1,0 +1,906 @@
+/* Algorithms practice page: neutral QAtoDev / Questions-like surfaces, flat, no purple. */
+body.algo-page-body {
+  --algo-bg: #fefefe;
+  --algo-panel: #fafafa;
+  --algo-surface: #ffffff;
+  --algo-answer: #f1f1f1;
+  --algo-outline: #e5e7eb;
+  --algo-outline-strong: #d1d5db;
+  --algo-text: #222222;
+  --algo-muted: #777777;
+  --algo-title: #999999;
+  --algo-teal: #44bbc1;
+  --algo-teal-strong: #2b7f83;
+  --algo-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  background: var(--algo-bg);
+  color: var(--algo-text);
+}
+
+html[data-theme="dark"] body.algo-page-body {
+  --algo-bg: #181818;
+  --algo-panel: #1f1f1f;
+  --algo-surface: #242424;
+  --algo-answer: #242424;
+  --algo-outline: #333333;
+  --algo-outline-strong: #444444;
+  --algo-text: #eeeeee;
+  --algo-muted: #aaaaaa;
+  --algo-title: #bbbbbb;
+  --algo-teal: #44bbc1;
+  --algo-teal-strong: #7bdcdf;
+}
+
+.algo-page {
+  box-sizing: border-box;
+  width: min(100%, 800px);
+  margin: 0 auto;
+  padding: 22px 16px 64px;
+}
+
+.algo-head {
+  margin: 18px 0 24px;
+  text-align: center;
+}
+
+.algo-title {
+  margin: 0;
+  color: var(--algo-text);
+  font-family: var(--algo-mono);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.algo-intro {
+  max-width: 620px;
+  margin: 10px auto 0;
+  color: var(--algo-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.algo-ide-hint {
+  position: fixed;
+  z-index: 3;
+  top: 148px;
+  left: max(16px, calc(50% - 610px));
+  box-sizing: border-box;
+  display: grid;
+  gap: 9px;
+  width: 190px;
+  padding: 15px 14px;
+  border: 1px solid var(--algo-outline);
+  border-radius: 14px;
+  background: var(--algo-panel);
+  color: var(--algo-text);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .045);
+  transition: opacity .24s ease, transform .24s ease;
+}
+
+html[data-algo-ide-hint-dismissed] .algo-ide-hint {
+  display: none;
+}
+
+.algo-ide-hint.is-dismissing {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.algo-ide-hint strong {
+  padding-right: 25px;
+  font-size: .82rem;
+}
+
+.algo-ide-hint p {
+  margin: 0;
+  color: var(--algo-muted);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+.algo-ide-hint a,
+html[data-theme="dark"] .algo-ide-hint a {
+  width: fit-content;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--algo-teal-strong);
+  font-size: .75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+  opacity: .78;
+  transition: color .24s ease, opacity .24s ease;
+}
+
+.algo-ide-hint a:hover,
+.algo-ide-hint a:focus-visible,
+html[data-theme="dark"] .algo-ide-hint a:hover,
+html[data-theme="dark"] .algo-ide-hint a:focus-visible {
+  background: transparent;
+  color: var(--algo-teal-strong);
+  opacity: 1;
+}
+
+.algo-ide-hint__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--algo-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.algo-ide-hint__close:hover {
+  background: var(--algo-answer);
+  color: var(--algo-text);
+}
+
+.algo-ide-hint__close:focus-visible,
+.algo-ide-hint a:focus-visible {
+  outline: 2px solid var(--algo-teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1239px) {
+  .algo-ide-hint {
+    display: none;
+  }
+}
+
+.algo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.algo-filter {
+  --filter-bg: rgba(250, 250, 250, .55);
+  --filter-border: rgba(0, 0, 0, .06);
+  --filter-color: #333333;
+  --filter-hover-bg: rgba(242, 250, 251, .65);
+  --filter-active-bg: rgba(68, 187, 193, .55);
+  --filter-active-border: rgba(68, 187, 193, .4);
+  --filter-active-color: #ffffff;
+  padding: .5rem 1rem;
+  border: 1px solid var(--filter-border);
+  border-radius: 20px;
+  background: var(--filter-bg);
+  color: var(--filter-color);
+  font: inherit;
+  font-size: .7rem;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.algo-filter:hover {
+  background: var(--filter-hover-bg);
+}
+
+.algo-filter.is-active {
+  border-color: var(--filter-active-border);
+  background: var(--filter-active-bg);
+  color: var(--filter-active-color);
+}
+
+.algo-filter[data-level="newbie"], .algo-chip--newbie { --level-hue: 150; }
+.algo-filter[data-level="easy"], .algo-chip--easy { --level-hue: 46; }
+.algo-filter[data-level="medium"], .algo-chip--medium { --level-hue: 25; }
+
+.algo-filter[data-level="newbie"],
+.algo-filter[data-level="easy"],
+.algo-filter[data-level="medium"] {
+  --filter-bg: hsl(var(--level-hue) 58% 93%);
+  --filter-border: hsl(var(--level-hue) 42% 79%);
+  --filter-color: hsl(var(--level-hue) 65% 27%);
+  --filter-hover-bg: hsl(var(--level-hue) 58% 88%);
+  --filter-active-bg: hsl(var(--level-hue) 62% 42%);
+  --filter-active-border: hsl(var(--level-hue) 62% 42%);
+  --filter-active-color: #ffffff;
+}
+
+.algo-filter:focus-visible,
+.algo-card__head:focus-visible,
+.algo-btn:focus-visible,
+.algo-lang-btn:focus-visible {
+  outline: 2px solid var(--algo-teal);
+  outline-offset: 2px;
+}
+
+.algo-panel {
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: var(--algo-panel);
+}
+
+.algo-card {
+  border-bottom: 1px solid var(--algo-outline);
+}
+
+.algo-card:last-child {
+  border-bottom: 0;
+}
+
+.algo-card[hidden] {
+  display: none;
+}
+
+.algo-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 14px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--algo-title);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.algo-card__head:hover,
+.algo-card.is-open .algo-card__head {
+  color: var(--algo-text);
+}
+
+.algo-card__title {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-family: var(--algo-mono);
+  font-size: clamp(.9rem, .84rem + .25vw, 1rem);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.algo-card__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  flex: 0 1 auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.22, 1, .36, 1), visibility .3s ease;
+}
+
+.algo-card__head:hover .algo-card__meta,
+.algo-card.is-open .algo-card__meta {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.algo-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: .66rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid hsl(var(--level-hue) 42% 79%);
+  background: hsl(var(--level-hue) 58% 93%);
+  color: hsl(var(--level-hue) 65% 27%);
+}
+
+.algo-topic {
+  color: var(--algo-muted);
+  font-size: .68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.algo-card__plus {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: inherit;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: center;
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, visibility .3s ease;
+}
+
+.algo-card__head:hover .algo-card__plus,
+.algo-card.is-open .algo-card__plus {
+  opacity: 1;
+  visibility: visible;
+}
+
+.algo-card.is-open .algo-card__plus {
+  transform: rotate(45deg);
+}
+
+.algo-card__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: grid-template-rows .36s cubic-bezier(.22, 1, .36, 1), margin-bottom .36s cubic-bezier(.22, 1, .36, 1), opacity .28s ease, visibility 0s linear .36s;
+}
+
+.algo-card.is-open .algo-card__body {
+  grid-template-rows: 1fr;
+  margin-bottom: 14px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: grid-template-rows .36s cubic-bezier(.22, 1, .36, 1), margin-bottom .36s cubic-bezier(.22, 1, .36, 1), opacity .28s ease, visibility 0s;
+}
+
+.algo-card__body-inner {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  border: 0 solid var(--algo-outline);
+  border-radius: 14px;
+  background: var(--algo-answer);
+  transition: padding .36s cubic-bezier(.22, 1, .36, 1), border-width .36s cubic-bezier(.22, 1, .36, 1);
+}
+
+.algo-card:not(.is-open) .algo-card__body-inner {
+  border-color: transparent;
+}
+
+.algo-card.is-open .algo-card__body-inner {
+  padding: 14px;
+  border-width: 1px;
+}
+
+.algo-condition {
+  margin: 0;
+  color: var(--algo-text);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.algo-data {
+  margin-top: 12px;
+}
+
+.algo-data__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.algo-data__label {
+  color: var(--algo-muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.algo-data pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--algo-outline);
+  border-radius: 8px;
+  background: var(--algo-surface);
+  color: var(--algo-text);
+  font-family: var(--algo-mono);
+  font-size: .76rem;
+  line-height: 1.5;
+  white-space: pre;
+  scrollbar-width: thin;
+}
+
+.algo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.algo-btn {
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+
+.algo-btn--tonal {
+  border-color: rgba(68, 187, 193, .35);
+  background: rgba(68, 187, 193, .14);
+  color: var(--algo-teal-strong);
+}
+
+.algo-btn--tonal:hover {
+  background: rgba(68, 187, 193, .22);
+}
+
+.algo-btn--text {
+  border-color: var(--algo-outline-strong);
+  background: transparent;
+  color: var(--algo-text);
+}
+
+.algo-btn--text:hover {
+  background: var(--algo-surface);
+}
+
+.algo-btn[hidden] {
+  display: none;
+}
+
+.algo-copy-status {
+  color: var(--algo-teal-strong);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.algo-lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.algo-lang-btn {
+  padding: 4px 11px;
+  border: 1px solid var(--algo-outline);
+  border-radius: 20px;
+  background: var(--algo-surface);
+  color: var(--algo-muted);
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+
+.algo-lang-btn.is-active {
+  border-color: rgba(68, 187, 193, .4);
+  background: rgba(68, 187, 193, .55);
+  color: #ffffff;
+}
+
+.algo-idea {
+  display: flex;
+  gap: 8px;
+  max-height: 0;
+  margin: 0;
+  padding: 0 11px;
+  overflow: hidden;
+  border: 0 solid rgba(68, 187, 193, .3);
+  border-left: 0 solid var(--algo-teal);
+  border-radius: 8px;
+  background: rgba(68, 187, 193, .08);
+  color: var(--algo-text);
+  font-size: .8rem;
+  line-height: 1.45;
+  opacity: 0;
+  transition: max-height .3s ease, margin-top .3s ease, padding .3s ease, opacity .25s ease, border-width .3s ease;
+}
+
+.algo-idea.is-visible {
+  max-height: 160px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-width: 1px;
+  border-left-width: 3px;
+  opacity: 1;
+}
+
+.algo-idea__label {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  color: var(--algo-teal-strong);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.algo-idea__text {
+  min-width: 0;
+}
+
+.algo-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.algo-code-label {
+  color: var(--algo-muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.algo-code {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid var(--algo-outline);
+  border-radius: 8px;
+  background: #f7f7f8;
+  color: #222222;
+  font-family: var(--algo-mono);
+  font-size: .76rem;
+  line-height: 1.55;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+.algo-code code {
+  display: block;
+  counter-reset: code-line;
+  font-family: inherit;
+  white-space: pre;
+}
+
+.algo-code .code-line {
+  position: relative;
+  display: block;
+  padding-left: 3.1em;
+  transition: opacity .18s ease;
+}
+
+.algo-code .code-line::before {
+  position: absolute;
+  left: 0;
+  width: 2.1em;
+  color: #9aa0a6;
+  content: counter(code-line);
+  counter-increment: code-line;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-code .tok-keyword {
+  color: #0b6e73;
+}
+
+.algo-code .tok-type {
+  color: #8a5a00;
+}
+
+.algo-code .tok-string {
+  color: #a14500;
+}
+
+.algo-code .tok-number {
+  color: #1f5f9e;
+}
+
+.algo-code .tok-comment {
+  color: #7b817c;
+  font-style: italic;
+}
+
+.algo-empty {
+  display: none;
+  margin: 14px 0;
+  color: var(--algo-muted);
+  text-align: center;
+  font-size: .86rem;
+}
+
+.algo-empty.is-visible {
+  display: block;
+}
+
+.algo-note {
+  max-width: 680px;
+  margin: 18px auto 0;
+  color: var(--algo-muted);
+  text-align: center;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.algo-note code {
+  font-family: var(--algo-mono);
+  font-size: .92em;
+}
+
+html[data-theme="dark"] .algo-filter {
+  --filter-bg: rgba(35, 35, 35, .5);
+  --filter-border: rgba(255, 255, 255, .08);
+  --filter-color: #eeeeee;
+  --filter-hover-bg: rgba(58, 58, 58, .55);
+  --filter-active-bg: rgba(68, 187, 193, .45);
+  --filter-active-border: rgba(68, 187, 193, .4);
+  --filter-active-color: #ffffff;
+}
+
+html[data-theme="dark"] .algo-filter[data-level="newbie"],
+html[data-theme="dark"] .algo-filter[data-level="easy"],
+html[data-theme="dark"] .algo-filter[data-level="medium"] {
+  --filter-bg: hsl(var(--level-hue) 37% 22%);
+  --filter-border: hsl(var(--level-hue) 36% 34%);
+  --filter-color: hsl(var(--level-hue) 55% 78%);
+  --filter-hover-bg: hsl(var(--level-hue) 37% 28%);
+  --filter-active-bg: hsl(var(--level-hue) 49% 40%);
+  --filter-active-border: hsl(var(--level-hue) 49% 40%);
+  --filter-active-color: #ffffff;
+}
+
+html[data-theme="dark"] .algo-chip {
+  border-color: hsl(var(--level-hue) 36% 34%);
+  background: hsl(var(--level-hue) 37% 22%);
+  color: hsl(var(--level-hue) 55% 78%);
+}
+
+html[data-theme="dark"] .algo-btn--tonal {
+  border-color: rgba(68, 187, 193, .4);
+  background: rgba(68, 187, 193, .18);
+  color: #b9ecee;
+}
+
+html[data-theme="dark"] .algo-btn--tonal:hover {
+  background: rgba(68, 187, 193, .26);
+}
+
+html[data-theme="dark"] .algo-code {
+  border-color: #333333;
+  background: #0b0b0b;
+  color: #f1f1f1;
+}
+
+html[data-theme="dark"] .algo-code .code-line::before {
+  color: #5f6660;
+}
+
+html[data-theme="dark"] .algo-code .tok-keyword {
+  color: #7bdcdf;
+}
+
+html[data-theme="dark"] .algo-code .tok-type {
+  color: #ffd166;
+}
+
+html[data-theme="dark"] .algo-code .tok-string {
+  color: #ffb86b;
+}
+
+html[data-theme="dark"] .algo-code .tok-number {
+  color: #9ad5ff;
+}
+
+html[data-theme="dark"] .algo-code .tok-comment {
+  color: #7f8c83;
+}
+
+@media (max-width: 600px) {
+  .algo-page {
+    padding: 10px 8px 36px;
+  }
+
+  .algo-head {
+    margin: 8px 0 14px;
+  }
+
+  .algo-title {
+    font-size: 1.05rem;
+  }
+
+  .algo-intro {
+    margin-top: 6px;
+    font-size: .8rem;
+    line-height: 1.4;
+  }
+
+  .algo-filters {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .algo-filter {
+    padding: .4rem .8rem;
+    font-size: .68rem;
+  }
+
+  .algo-panel {
+    padding: 2px 6px;
+  }
+
+  .algo-card__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 8px;
+    padding: 10px 8px;
+  }
+
+  .algo-card__title {
+    grid-column: 1;
+    grid-row: 1;
+    flex-basis: auto;
+    font-size: .88rem;
+    line-height: 1.35;
+  }
+
+  .algo-card__plus {
+    grid-column: 2;
+    grid-row: 1;
+    width: 18px;
+    height: 18px;
+    margin-left: 0;
+  }
+
+  .algo-card__meta {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 6px;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(4px);
+    transition: max-height .3s ease, opacity .3s ease, transform .3s ease, visibility .3s ease;
+  }
+
+  .algo-card.is-open .algo-card__meta {
+    max-height: 56px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .algo-card.is-open .algo-card__body {
+    margin-bottom: 10px;
+  }
+
+  .algo-card.is-open .algo-card__body-inner {
+    padding: 10px;
+  }
+
+  .algo-condition {
+    font-size: .84rem;
+    line-height: 1.5;
+  }
+
+  .algo-data {
+    margin-top: 9px;
+  }
+
+  .algo-data__head {
+    gap: 5px 8px;
+    margin-bottom: 5px;
+  }
+
+  .algo-data__label {
+    font-size: .62rem;
+  }
+
+  .algo-data pre {
+    padding: 8px 10px;
+    font-size: .7rem;
+  }
+
+  .algo-actions {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .algo-btn {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: .7rem;
+  }
+
+  .algo-lang-switch {
+    gap: 5px;
+  }
+
+  .algo-lang-btn {
+    padding: 3px 9px;
+    font-size: .66rem;
+  }
+
+  .algo-idea {
+    padding: 8px 9px;
+    font-size: .76rem;
+  }
+
+  .algo-idea:not(.is-visible) {
+    padding: 0 9px;
+  }
+
+  .algo-idea.is-visible {
+    margin-top: 10px;
+  }
+
+  .algo-code-head {
+    margin: 9px 0 5px;
+  }
+
+  .algo-code-label {
+    font-size: .62rem;
+  }
+
+  .algo-code {
+    padding: 10px;
+    font-size: .7rem;
+  }
+
+  .algo-code .code-line {
+    padding-left: 2.7em;
+  }
+
+  .algo-code .code-line::before {
+    width: 1.8em;
+  }
+
+  .algo-note {
+    margin-top: 12px;
+    font-size: .72rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .algo-card__head:hover .algo-card__plus,
+  .algo-card__head:hover .algo-card__meta {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .algo-card__head:hover .algo-card__meta {
+    transform: translateY(4px);
+  }
+
+  .algo-card.is-open .algo-card__plus,
+  .algo-card.is-open .algo-card__meta {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .algo-card.is-open .algo-card__meta {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .algo-filter,
+  .algo-btn,
+  .algo-lang-btn,
+  .algo-card__plus,
+  .algo-card__meta,
+  .algo-card__body,
+  .algo-card__body-inner,
+  .algo-idea,
+  .algo-ide-hint {
+    transition: none;
+  }
+}
