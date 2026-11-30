@@ -173,9 +173,7 @@ html[data-theme="dark"] .algo-ide-hint a:focus-visible {
   --filter-border: rgba(0, 0, 0, .06);
   --filter-color: #333333;
   --filter-hover-bg: rgba(242, 250, 251, .65);
-  --filter-active-bg: rgba(68, 187, 193, .55);
-  --filter-active-border: rgba(68, 187, 193, .4);
-  --filter-active-color: #ffffff;
+  --filter-active-border: #44bbc1;
   padding: .5rem 1rem;
   border: 1px solid var(--filter-border);
   border-radius: 20px;
@@ -184,7 +182,7 @@ html[data-theme="dark"] .algo-ide-hint a:focus-visible {
   font: inherit;
   font-size: .7rem;
   cursor: pointer;
-  transition: background-color .2s, border-color .2s, color .2s;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 
 .algo-filter:hover {
@@ -193,24 +191,43 @@ html[data-theme="dark"] .algo-ide-hint a:focus-visible {
 
 .algo-filter.is-active {
   border-color: var(--filter-active-border);
-  background: var(--filter-active-bg);
-  color: var(--filter-active-color);
+  background: var(--filter-bg);
+  color: var(--filter-color);
+  box-shadow: inset 0 0 0 1px var(--filter-active-border);
 }
 
-.algo-filter[data-level="newbie"], .algo-chip--newbie { --level-hue: 150; }
-.algo-filter[data-level="easy"], .algo-chip--easy { --level-hue: 46; }
-.algo-filter[data-level="medium"], .algo-chip--medium { --level-hue: 25; }
+.algo-filter[data-level="newbie"], .algo-chip--newbie {
+  --level-bg: #d5f7df;
+  --level-border: #63d98e;
+  --level-text: #126a36;
+  --level-hover: #bdf0ce;
+  --level-active: #44d17c;
+}
+
+.algo-filter[data-level="easy"], .algo-chip--easy {
+  --level-bg: #fff0ae;
+  --level-border: #f6cf46;
+  --level-text: #644c00;
+  --level-hover: #ffe781;
+  --level-active: #ffda43;
+}
+
+.algo-filter[data-level="medium"], .algo-chip--medium {
+  --level-bg: #ffddc3;
+  --level-border: #ffa564;
+  --level-text: #8e3c06;
+  --level-hover: #ffc99f;
+  --level-active: #ff9148;
+}
 
 .algo-filter[data-level="newbie"],
 .algo-filter[data-level="easy"],
 .algo-filter[data-level="medium"] {
-  --filter-bg: hsl(var(--level-hue) 58% 93%);
-  --filter-border: hsl(var(--level-hue) 42% 79%);
-  --filter-color: hsl(var(--level-hue) 65% 27%);
-  --filter-hover-bg: hsl(var(--level-hue) 58% 88%);
-  --filter-active-bg: hsl(var(--level-hue) 62% 42%);
-  --filter-active-border: hsl(var(--level-hue) 62% 42%);
-  --filter-active-color: #ffffff;
+  --filter-bg: var(--level-bg);
+  --filter-border: var(--level-border);
+  --filter-color: var(--level-text);
+  --filter-hover-bg: var(--level-hover);
+  --filter-active-border: var(--level-active);
 }
 
 .algo-filter:focus-visible,
@@ -299,9 +316,9 @@ html[data-theme="dark"] .algo-ide-hint a:focus-visible {
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  border: 1px solid hsl(var(--level-hue) 42% 79%);
-  background: hsl(var(--level-hue) 58% 93%);
-  color: hsl(var(--level-hue) 65% 27%);
+  border: 1px solid var(--level-border);
+  background: var(--level-bg);
+  color: var(--level-text);
 }
 
 .algo-topic {
@@ -641,27 +658,44 @@ html[data-theme="dark"] .algo-filter {
   --filter-border: rgba(255, 255, 255, .08);
   --filter-color: #eeeeee;
   --filter-hover-bg: rgba(58, 58, 58, .55);
-  --filter-active-bg: rgba(68, 187, 193, .45);
-  --filter-active-border: rgba(68, 187, 193, .4);
-  --filter-active-color: #ffffff;
+  --filter-active-border: #44bbc1;
+}
+
+html[data-theme="dark"] .algo-filter[data-level="newbie"],
+html[data-theme="dark"] .algo-chip--newbie {
+  --level-border: #4faf70;
+  --level-text: #70e799;
+  --level-active: #4ada83;
+}
+
+html[data-theme="dark"] .algo-filter[data-level="easy"],
+html[data-theme="dark"] .algo-chip--easy {
+  --level-border: #c8a529;
+  --level-text: #ffdc52;
+  --level-active: #ffda43;
+}
+
+html[data-theme="dark"] .algo-filter[data-level="medium"],
+html[data-theme="dark"] .algo-chip--medium {
+  --level-border: #d97736;
+  --level-text: #ffa05c;
+  --level-active: #ff9148;
 }
 
 html[data-theme="dark"] .algo-filter[data-level="newbie"],
 html[data-theme="dark"] .algo-filter[data-level="easy"],
 html[data-theme="dark"] .algo-filter[data-level="medium"] {
-  --filter-bg: hsl(var(--level-hue) 37% 22%);
-  --filter-border: hsl(var(--level-hue) 36% 34%);
-  --filter-color: hsl(var(--level-hue) 55% 78%);
-  --filter-hover-bg: hsl(var(--level-hue) 37% 28%);
-  --filter-active-bg: hsl(var(--level-hue) 49% 40%);
-  --filter-active-border: hsl(var(--level-hue) 49% 40%);
-  --filter-active-color: #ffffff;
+  --level-bg: #252525;
+  --level-hover: #303030;
+  --filter-bg: var(--level-bg);
+  --filter-border: var(--level-border);
+  --filter-color: var(--level-text);
+  --filter-hover-bg: var(--level-hover);
+  --filter-active-border: var(--level-active);
 }
 
 html[data-theme="dark"] .algo-chip {
-  border-color: hsl(var(--level-hue) 36% 34%);
-  background: hsl(var(--level-hue) 37% 22%);
-  color: hsl(var(--level-hue) 55% 78%);
+  --level-bg: #252525;
 }
 
 html[data-theme="dark"] .algo-btn--tonal {
