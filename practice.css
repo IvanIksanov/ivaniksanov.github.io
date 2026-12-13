@@ -23,29 +23,31 @@
 
 .practice-card {
   min-width: 0;
-  border: 1px solid #d6d6d6;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
   padding: 14px;
   background-color: #fff;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: none;
+  transition: background-color .2s ease, border-color .2s ease;
 }
 
 .practice-card h3 {
   margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 .practice-card p {
   margin: 0;
-  color: #444;
-  font-size: .85rem;
-  line-height: 1.4;
+  color: #5f6368;
+  font-size: .82rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
@@ -58,13 +60,13 @@
 
 .practice-skills span {
   max-width: 100%;
-  padding: 4px 7px;
-  border: 1px solid #e1e5e9;
+  padding: 3px 7px;
+  border: 1px solid #e8eaed;
   border-radius: 999px;
-  background: #f3f5f7;
-  color: #495463;
-  font-size: .68rem;
-  font-weight: 600;
+  background: #f5f6f7;
+  color: #6b7280;
+  font-size: .66rem;
+  font-weight: 500;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -87,55 +89,23 @@
 html[data-theme="dark"] .practice-thumb--course { background: #1a1a1a; }
 
 .practice-thumb--article { position: relative; }
-.practice-card__type { position: absolute; top: 10px; right: 10px; padding: 4px 8px; border: 1px solid #d1d5db; border-radius: 999px; background: #f8fafc; color: #475569; font-size: .75rem; font-weight: 700; }
-html[data-theme="dark"] .practice-card__type { border-color: #4b5563; background: #30343a; color: #e5e7eb; }
+.practice-card__type { position: absolute; top: 10px; right: 10px; padding: 3px 8px; border: 1px solid rgba(0, 0, 0, .06); border-radius: 999px; background: rgba(255, 255, 255, .9); color: #5f6368; font-size: .68rem; font-weight: 600; }
+html[data-theme="dark"] .practice-card__type { border-color: rgba(255, 255, 255, .1); background: rgba(30, 30, 30, .85); color: #d6d6d6; }
 
 .practice-cta {
   align-self: flex-start;
   margin-top: auto;
-  font-weight: 600;
-  color: #111;
-  background: var(--practice-accent, #ffa001);
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: 8px;
-  font-size: 0.9rem;
-}
-
-.practice-card--books {
-  --practice-accent: #2fb344;
-}
-
-.practice-card--course .practice-cta,
-html[data-theme="dark"] .practice-card--course .practice-cta {
-  background: #111;
+  background: #1f1f1f;
   color: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  transition: background-color .18s ease;
 }
 
-.practice-card--article {
-  --practice-accent: #dfe4e8;
-}
-
-.practice-card--login {
-  --practice-accent: #3091ff;
-}
-
-.practice-card--swagger {
-  --practice-accent: #44bbc1;
-}
-
-.practice-card--five {
-  --practice-accent: #ffa001;
-}
-
-.practice-card--interview {
-  --practice-accent: #44bbc1;
-}
-
-.practice-card--books .practice-cta,
-.practice-card--interview .practice-cta,
-.practice-card--login .practice-cta,
-.practice-card--swagger .practice-cta {
-  color: #fff;
+.practice-cta:hover {
+  background: #333333;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -143,8 +113,8 @@ html[data-theme="dark"] .practice-card--course .practice-cta {
   .practice-card:focus-visible {
     background-color: #fcfcfc;
     color: inherit;
-    border-color: rgba(0, 0, 0, 0.08);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+    border-color: #cfd4da;
+    box-shadow: none;
   }
 }
 
@@ -159,12 +129,12 @@ html[data-theme="dark"] .practice-card {
   html[data-theme="dark"] .practice-card:focus-visible {
     background-color: #222;
     color: inherit;
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: #3a3a3a;
   }
 }
 
 html[data-theme="dark"] .practice-card p {
-  color: #c7c7c7;
+  color: #aeb4bb;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -187,9 +157,9 @@ html[data-theme="dark"] .practice-card p {
 }
 
 html[data-theme="dark"] .practice-skills span {
-  border-color: #3b424b;
-  background: #2b3036;
-  color: #d6dee7;
+  border-color: #3a3f46;
+  background: #2a2e33;
+  color: #c3c9d1;
 }
 
 html[data-theme="dark"] .practice-thumb {
@@ -197,7 +167,12 @@ html[data-theme="dark"] .practice-thumb {
 }
 
 html[data-theme="dark"] .practice-cta {
-  color: #111;
+  background: #f1f1f1;
+  color: #181818;
+}
+
+html[data-theme="dark"] .practice-cta:hover {
+  background: #ffffff;
 }
 
 @media (max-width: 520px) {
@@ -248,10 +223,10 @@ html[data-theme="dark"] .practice-cta {
 }
 
 .practice-card__meta {
-  color: #6b7280;
-  font-size: .72rem;
-  font-weight: 600;
-  line-height: 1.25;
+  color: #9aa0a6;
+  font-size: .66rem;
+  font-weight: 500;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
@@ -299,7 +274,7 @@ html[data-theme="dark"] .practice-filter.is-active {
 }
 
 html[data-theme="dark"] .practice-card__meta {
-  color: #aeb6c0;
+  color: #7f8790;
 }
 
 html[data-theme="dark"] .practice-progress {

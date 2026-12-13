@@ -22,6 +22,7 @@
     <script src="favicon.shared.js?v=1"></script>
     <script src="metrika.shared.js?v=20261027-1"></script>
     <link rel="canonical" href="https://qatodev.ru/privacy-policy.html">
+    <link rel="stylesheet" href="site-footer.shared.css?v=1">
   <meta name="robots" content="noindex">
 </head>
 <body>
@@ -142,9 +143,7 @@
     </section>
 </main>
 
-<footer class="qatodev">
-    <p>&copy; <span data-footer-year></span> QAtoDev</p>
-</footer>
+<script src="site-footer.shared.js?v=1"></script>
 
 <script>
     (function() {
@@ -160,9 +159,6 @@
         root.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
         btn.classList.toggle('active', next === 'dark');
-      });
-      document.querySelectorAll('[data-footer-year]').forEach((el) => {
-        el.textContent = new Date().getFullYear();
       });
     })();
 </script>
