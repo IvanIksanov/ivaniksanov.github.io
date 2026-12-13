@@ -1,0 +1,153 @@
+#site-footer {
+  --sf-bg: #fafafa;
+  --sf-ink: #20252b;
+  --sf-text: #515962;
+  --sf-muted: #636b75;
+  --sf-line: #e2e4e7;
+  --sf-accent: #11648a;
+  box-sizing: border-box;
+  width: 100%;
+  margin: clamp(24px, 4vw, 52px) auto 0;
+  padding: 0 max(18px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px, env(safe-area-inset-left));
+  border-top: 1px solid var(--sf-line);
+  background: var(--sf-bg);
+  color: var(--sf-ink);
+  text-align: left;
+  font: 400 .875rem/1.4 system-ui, -apple-system, sans-serif;
+}
+html[data-theme="dark"] #site-footer {
+  --sf-bg: #111214;
+  --sf-ink: #f0f2f4;
+  --sf-text: #bec4cc;
+  --sf-muted: #a4acb6;
+  --sf-line: #32363b;
+  --sf-accent: #90d4f5;
+}
+#site-footer .sf-inner {
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-top: clamp(24px, 3.5vw, 46px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 30px clamp(24px, 4vw, 60px);
+}
+#site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  color: var(--sf-text);
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#site-footer a.sf-brand {
+  gap: 9px;
+  font: 700 1.25rem/1.2 system-ui, sans-serif;
+  letter-spacing: -.035em;
+  color: var(--sf-ink);
+}
+#site-footer .sf-brand img { width: 32px; height: 32px; object-fit: contain; }
+#site-footer .sf-head p {
+  max-width: 29ch;
+  margin: 14px 0 20px;
+  color: var(--sf-text);
+  font: inherit;
+  line-height: 1.55;
+  text-align: left;
+}
+#site-footer .sf-social { display: flex; gap: 10px; }
+#site-footer .sf-social a {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sf-line);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+#site-footer .sf-social svg { width: 20px; height: 20px; }
+#site-footer nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 16px clamp(16px, 2vw, 32px);
+  align-items: start;
+}
+#site-footer .sf-group:nth-child(-n+2) { grid-row: span 2; }
+#site-footer .sf-group h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  font-weight: 650;
+  line-height: 2;
+  word-spacing: normal;
+  color: var(--sf-ink);
+  overflow-wrap: anywhere;
+}
+#site-footer .sf-links { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+#site-footer .sf-legal {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--sf-line);
+  padding: 17px 0 21px;
+  font-size: .79rem;
+  color: var(--sf-muted);
+}
+#site-footer a:focus-visible {
+  outline: 2px solid var(--sf-accent);
+  outline-offset: 3px;
+}
+#site-footer a { transition: color .16s ease; }
+@media (hover: hover) {
+  #site-footer a[href]:hover { color: var(--sf-accent); }
+  #site-footer .sf-social a[href]:hover { color: #FFA001; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #site-footer a { transition: none; }
+}
+
+/* Leave room for fixed side panels and bottom toolbars. */
+@media (min-width: 1081px) {
+  :is(.roadmap-skills-mode, .roadmap-route-mode) #site-footer { display: none; }
+}
+@media (min-width: 1240px) {
+  :is(.resume-builder-page, .roadmap-page, .algo-page-body) #site-footer .sf-inner { max-width: 790px; }
+}
+body:has(.bottom-filters, .api-carousel-controls, .qa-hub-fab, .shop-qa__fab, .trainer-qa-fab) #site-footer {
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
+}
+@media (max-width: 940px) {
+  #site-footer .sf-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #site-footer .sf-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  #site-footer .sf-head p { grid-column: 1 / -1; margin: 0; max-width: 55ch; }
+  #site-footer .sf-social { grid-area: 1 / 2; }
+  #site-footer .sf-brand { justify-self: start; }
+}
+@media (max-width: 640px) {
+  #site-footer nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 16px 14px;
+    font-size: .8125rem;
+  }
+  #site-footer .sf-group:nth-child(-n+2) { grid-row: auto; }
+  #site-footer .sf-group h2 { margin-bottom: 4px; }
+  #site-footer .sf-links a { min-height: 32px; }
+  #site-footer .sf-head p { font-size: .8125rem; }
+}
+@media (max-width: 359px) {
+  #site-footer nav { font-size: .75rem; }
+  #site-footer a.sf-brand { font-size: 1.05rem; }
+}
+@media print {
+  #site-footer { display: none; }
+}

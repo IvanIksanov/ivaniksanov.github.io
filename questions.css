@@ -172,12 +172,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-.qatodev {
-  padding: 0.5rem;
-  margin: 0;
-  text-align: center;
-}
-
 :root {
   --text-color: #333;
   --input-background: #fff;
@@ -2474,10 +2468,6 @@ html[data-theme="dark"] .bottom-filters {
   html[data-theme="dark"] .footer {
       background-color: #1C2E40;
       border: 2px solid #44BBC1;
-      color: #FFFFFF;
-  }
-
-  html[data-theme="dark"] .qatodev {
       color: #FFFFFF;
   }
 
