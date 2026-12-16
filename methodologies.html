@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <script src="analytics-consent.shared.js?v=6"></script>
+    <script src="google-tag-manager.shared.js?v=20261027-1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Методологии и практики разработки — тренажёр | QAtoDev</title>
+    <meta name="description" content="Тренажёр по 10 ключевым методологиям и практикам разработки: Waterfall, V-Model, Scrum, Kanban, XP, DevOps, CI/CD, TDD, BDD и Shift Left. Распределите роли по этапам и сравните работу команд на одном примере.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="QAtoDev">
+    <meta property="og:url" content="https://qatodev.ru/methodologies.html">
+    <meta property="og:title" content="Методологии и практики разработки — тренажёр | QAtoDev">
+    <meta property="og:description" content="Соберите команду для этапов Waterfall, V-Model, Scrum, Kanban, XP, DevOps, CI/CD, TDD, BDD и Shift Left.">
+    <meta property="og:image" content="https://qatodev.ru/img/cover/Team_QAtoDev.jpg">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="Команда QAtoDev на карте этапов разработки">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light') {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        })();
+    </script>
+    <script src="auth.bootstrap.shared.js?v=8.9.7"></script>
+    <link rel="stylesheet" href="header.css?v=8.9.48">
+    <link rel="stylesheet" href="styles.css?v=20261026-1">
+    <link rel="stylesheet" href="hwois-map.css?v=20261216-3">
+    <link rel="stylesheet" href="methodologies.css?v=15">
+    <link rel="icon" href="img/QAtoDev_small_main.png" sizes="100x100" type="image/png">
+    <script src="favicon.shared.js?v=1"></script>
+    <script src="metrika.shared.js?v=20261027-1"></script>
+    <link rel="canonical" href="https://qatodev.ru/methodologies.html">
+</head>
+<body class="hwois-page methodologies-page">
+
+<script src="site-header.shared.js?v=4"></script>
+<h1 class="hwois-page-title">Методологии и практики разработки</h1>
+
+<div id="team-data"></div>
+<script src="team-roles.shared.js?v=1"></script>
+<script>window.QAToDevTeamRoles.mount('#team-data');</script>
+
+<div id="team-flow-mount"></div>
+<script src="team-flow-frame.shared.js?v=3"></script>
+<script>
+    window.QAToDevTeamFlowFrame.render(document.getElementById('team-flow-mount'), {
+        title: 'Методологии и практики разработки',
+        scenario: 'Выберите задание и соберите команду для этапов методологии.',
+        showPay: false
+    });
+</script>
+
+<dialog class="methodology-info" id="methodology-info" aria-labelledby="methodology-info-title">
+    <div class="team-flow-article__header">
+        <h4 id="methodology-info-title"></h4>
+        <button type="button" aria-label="Закрыть справку" data-flow-icon="close" autofocus></button>
+    </div>
+    <div class="methodology-info__body" tabindex="0">
+        <p id="methodology-principle"></p>
+        <p id="methodology-rhythm"></p>
+        <dl class="methodology-terms" data-methods="waterfall agile-scrum kanban">
+            <dt>Бизнес-цель · зачем</dt>
+            <dd>Исключить потери магазина из-за двойных выплат.</dd>
+            <dt>Требование · что проверить</dt>
+            <dd>При повторном запросе по заявке R7 система возвращает статус первой операции. Второй выплаты нет.</dd>
+            <dt>Бэклог продукта · что делать и в каком порядке</dt>
+            <dd>В списке улучшений защита от повторной выплаты идёт первой, смена иконки — второй. Одно требование может потребовать нескольких задач.</dd>
+        </dl>
+        <h5>Как это работает на примере</h5>
+        <p>Покупатель нажал «Вернуть 1 200 ₽», не дождался ответа и нажал ещё раз. Как избежать двойной выплаты?</p>
+        <dl class="methodology-terms" data-methods="v-model" hidden>
+            <dt>A · Бизнес-цель → Приёмка</dt>
+            <dd>Сколько денег вернул магазин? В выписке по карте одно зачисление на 1 200 ₽.</dd>
+            <dt>B · Требование к системе → Системные тесты</dt>
+            <dd>Что видит покупатель? В истории заказа один возврат. После ответа банка у него меняется статус.</dd>
+            <dt>C · Обмен с банком → Интеграционные тесты</dt>
+            <dd>Сколько заявок дошло до банка? За два нажатия банк получил одну заявку на 1 200 ₽.</dd>
+            <dt>D · Логика модуля → Модульные тесты</dt>
+            <dd>Что делает функция при втором нажатии? Находит уже созданную заявку по этому заказу. Новую не создаёт.</dd>
+        </dl>
+        <p id="methodology-example"></p>
+        <dl class="methodology-terms" data-methods="agile-scrum" hidden>
+            <dt>Кто участвует в Daily Scrum?</dt>
+            <dd>Все, кто вместе создаёт готовую часть продукта, в Scrum называются Developers. Сюда могут входить тестировщики, аналитики и специалисты по выпуску. Если владелец продукта или Scrum-мастер сами работают над задачами спринта, они тоже участвуют как Developers.</dd>
+            <dt>А если есть другие созвоны?</dt>
+            <dd>Например, после Daily тестировщики отдельно разбирают сценарии возврата, а разработчики обсуждают работу платёжного сервиса. По понедельникам и средам вся проектная группа может встречаться с поддержкой. У этих встреч свой график. Daily Scrum по-прежнему проходит каждый рабочий день.</dd>
+        </dl>
+        <h5>Как связаны подходы</h5>
+        <p id="methodology-relation"></p>
+        <button id="methodology-related" type="button"></button>
+        <div id="methodology-cases">
+        <article data-methods="ci-cd">
+            <h3>Сбер · До выхода в прод</h3>
+            <p>В учебной схеме Сбербанка после сборки и модульных тестов версия проходит системные и интеграционные проверки, нагрузочные испытания и проверки безопасности. Затем дистрибутив регистрируют и разворачивают в рабочей среде.</p>
+            <p>Статический анализ (SAST) изучает код без запуска. Динамический анализ (DAST) проверяет работающее приложение. Эти проверки дополняют друг друга.</p>
+            <small>Учебный слайд «Модель DevOps Сбербанка». Порядок этапов зависит от проекта.</small>
+        </article>
+        <article data-methods="ci-cd ci-cd-auto">
+            <h3>YDB · Что будет при сбое?</h3>
+            <p>В YDB SLO Action две версии клиентской библиотеки работают под нагрузкой в одинаковых условиях. Во время теста узлы перезапускаются, сеть даёт сбои. В отчёте к изменению кода можно сравнить, как обе версии пережили сбой.</p>
+            <a href="https://github.com/ydb-platform/ydb-slo-action" target="_blank" rel="noopener noreferrer">Посмотреть проверку на GitHub ↗</a>
+        </article>
+        <article data-methods="devops ci-cd-auto">
+            <h3>Авито · Когда пора откатывать?</h3>
+            <p>Разработчик выбирает метрики сервиса. Во время постепенной выкладки платформа увеличивает долю трафика на новой версии. Если проверки сигнализируют о проблеме, система останавливает выпуск и возвращает предыдущую версию.</p>
+            <a href="https://habr.com/ru/companies/avito/articles/762160/" target="_blank" rel="noopener noreferrer">Как устроена платформа Авито ↗</a>
+        </article>
+        </div>
+        <h5>Как работать с картой</h5>
+        <p>Нажмите на этап, чтобы узнать, кто за что отвечает. Через «+» назначайте людей в любом порядке. «Показать роли» откроет пример расстановки, сохранив ваш ответ.</p>
+        <p>Роли и инструменты подобраны для этой задачи. В других командах обязанности могут распределяться иначе.</p>
+    </div>
+</dialog>
+
+<script>
+    (function() {
+      const root = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        root.setAttribute('data-theme', saved);
+        btn.classList.toggle('active', saved === 'dark');
+      }
+
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        btn.classList.toggle('active', next === 'dark');
+      });
+    })();
+</script>
+
+<script src="map-motion.shared.js?v=20261215-2"></script>
+<script src="methodologies-data.js?v=16"></script>
+<script src="methodologies.js?v=20"></script>
+<script src="header.js?v=8.9.45"></script>
+</body>
+</html>
