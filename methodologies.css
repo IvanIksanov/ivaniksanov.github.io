@@ -1,0 +1,264 @@
+body.methodologies-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.methodologies-page .hwois-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.methodologies-page #team-flow-mount { flex: 1; min-height: 0; }
+.methodologies-page > .analytics-consent {
+  position: static;
+  flex: none;
+  align-self: flex-end;
+  margin: 8px max(10px, (100% - 1280px) / 2) 0 0;
+  padding-block: 9px;
+}
+.methodologies-page:has(.is-expanded) > .analytics-consent { position: fixed; }
+.methodologies-page #team-flow.article {
+  width: min(calc(100% - 24px), 1280px);
+  max-width: none;
+  height: 100%;
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.methodologies-page #team-flow .team-flow-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.methodologies-page .team-flow-header, .methodologies-page .team-flow-status { flex: none; }
+.methodologies-page .team-flow-workspace { flex: 1; min-height: 0; height: auto; }
+.methodologies-page .team-flow-viewport { touch-action: none; }
+.methodologies-page #team-flow .team-flow-article__header { flex: none; }
+.methodologies-page .team-flow-controls {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: end;
+}
+.methodology-terms {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--flow-bg);
+}
+.methodology-terms dt { font-weight: 650; }
+.methodology-terms dd { margin: 3px 0 12px; color: var(--flow-muted); }
+.methodology-terms dd:last-child { margin-bottom: 0; }
+#methodology-related {
+  padding: 3px 0;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  color: var(--flow-test);
+  cursor: pointer;
+}
+#methodology-related:hover { text-decoration: underline; text-underline-offset: 3px; }
+.methodologies-page .team-flow-node {
+  width: 182px;
+  height: 78px;
+  min-height: 78px;
+  padding: 8px 10px;
+  gap: 2px;
+}
+
+.methodologies-page .team-flow-node strong {
+  font-size: .86rem;
+  line-height: 1.15;
+}
+
+.methodologies-page .team-flow-node.is-start:not(.is-done):not(.is-blocked) {
+  border-color: var(--flow-test);
+  background: color-mix(in srgb, var(--flow-test) 7%, var(--flow-bg));
+}
+
+.methodologies-page .team-flow-node.is-start:not(.is-done):not(.is-blocked) small {
+  color: var(--flow-test);
+}
+
+.methodologies-page .team-flow-tasks {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.methodologies-page .team-flow-tasks button {
+  flex: 0 0 28px;
+  width: 28px;
+}
+
+.methodology-arrowhead {
+  fill: var(--flow-line);
+  stroke: none;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+
+.team-flow-frame.is-running .methodology-arrowhead {
+  opacity: 0;
+}
+
+.methodologies-page .team-flow-controls [aria-pressed="true"] {
+  border-color: var(--flow-test);
+  color: var(--flow-test);
+  background: color-mix(in srgb, var(--flow-test) 9%, var(--flow-bg));
+}
+.methodologies-page .team-flow-avatars[data-seats="4"] {
+  grid-template-columns: repeat(2, 78px);
+}
+.methodologies-page .team-flow-avatars[data-seats="4"] .team-flow-slot:nth-child(n) {
+  grid-column: auto;
+}
+.methodology-person {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--flow-ink);
+  font: 600 11px/1.1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.methodology-person .team-flow-photo {
+  width: 50px;
+  height: 50px;
+  box-shadow: 0 0 0 2px var(--flow-bg), 0 0 0 3px var(--flow-line);
+}
+.methodology-person:hover .team-flow-photo { box-shadow: 0 0 0 3px var(--flow-test); }
+.methodology-mode {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--flow-test);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.methodologies-page .team-flow-article__content { font-size: .84rem; line-height: 1.45; }
+.methodologies-page .team-flow-node[data-stage="red"]:not(.is-done):not(.is-blocked) {
+  border-color: var(--flow-error);
+  background: color-mix(in srgb, var(--flow-error) 10%, var(--flow-bg));
+}
+.methodologies-page .team-flow-node[data-stage="green"]:not(.is-done):not(.is-blocked) {
+  border-color: var(--flow-success);
+  background: color-mix(in srgb, var(--flow-success) 10%, var(--flow-bg));
+}
+@container (max-width: 770px) {
+  .methodologies-page .team-flow-header { display: block; }
+  .methodologies-page .team-flow-controls { margin-top: 8px; gap: 5px; justify-content: start; }
+  .methodologies-page .team-flow-controls button { font-size: .74rem; padding: 7px 9px; }
+}
+@container (max-width: 610px) {
+  .methodologies-page .team-flow-tasks { flex: 1 0 100%; margin: 0; justify-content: safe center; }
+  .methodologies-page .team-flow-tasks button { flex-basis: clamp(22px, calc((100cqw - 70px) / 10), 30px); }
+}
+
+.methodology-note {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--flow-muted);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+.methodology-note.loop { font-size: 19px; font-weight: 600; }
+.methodology-note.pair { text-wrap: balance; display: flex; align-items: center; gap: 12px; }
+.methodology-note.pair::before, .methodology-note.pair::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid color-mix(in srgb, var(--flow-test) 45%, transparent);
+}
+.methodology-note.bracket {
+  border-top: 2px solid var(--flow-test);
+  padding-top: 10px;
+  color: var(--flow-test);
+  font-weight: 600;
+}
+.methodology-note.limit { color: var(--flow-warning); font-weight: 700; }
+@container (max-width: 430px) {
+  .methodologies-page .team-flow-controls button { font-size: .68rem; padding: 7px 6px; }
+  .methodologies-page .team-flow-toolbar { padding-inline: 7px; }
+  .methodologies-page .team-flow-zoom { gap: 3px; }
+  .methodologies-page .team-flow-zoom button,
+  .methodologies-page #team-flow-fullscreen { width: 29px; height: 29px; }
+}
+@container (max-width: 332px) {
+  .methodologies-page .team-flow-header { padding: 11px 8px; }
+  .methodologies-page .team-flow-controls { gap: 3px; }
+  .methodologies-page .team-flow-controls button { padding-inline: 4px; }
+}
+
+@container (max-width: 770px) {
+  .methodologies-page .team-flow-controls .methodology-more { justify-self: start; }
+  .methodologies-page .team-flow-status { font-size: .72rem; padding: 7px 10px; }
+  .methodologies-page .team-flow-header { padding: 10px; }
+  .methodologies-page .team-flow-header h3 { font-size: .95rem; }
+  .methodologies-page .team-flow-header p { font-size: .76rem; }
+}
+@media (max-width: 540px) {
+  .methodologies-page #team-flow.article { width: calc(100% - 16px); }
+  .methodologies-page .team-flow-controls button { padding: 6px 5px; }
+}
+@media (max-height: 590px) {
+  .methodologies-page .team-flow-header { padding: 6px 10px; gap: 6px; }
+  .methodologies-page .team-flow-controls { display: flex; flex-wrap: wrap; margin-top: 4px; gap: 4px; }
+  .methodologies-page .team-flow-controls button { padding: 4px 6px; font-size: .68rem; }
+  .methodologies-page .team-flow-toolbar { padding-block: 4px; }
+  .methodologies-page .team-flow-status { font-size: .7rem; padding: 4px 10px; }
+  .methodologies-page .team-flow-status.is-hint { display: none; }
+}
+@media (max-height: 660px) {
+  .methodologies-page #team-flow .team-flow-frame .team-flow-article {
+    position: fixed;
+    inset: 5dvh 10px;
+    margin: auto;
+    width: min(390px, calc(100vw - 24px));
+    max-height: 90dvh;
+    height: fit-content;
+    z-index: 1001;
+    box-shadow: 0 0 0 100vmax #0004;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .methodologies-page .team-flow-header p { font-size: .7rem; line-height: 1.25; }
+  .methodologies-page .team-flow-header h3 { font-size: .86rem; }
+  .methodologies-page .team-flow-header { display: block; }
+  .methodologies-page .team-flow-controls { justify-content: start; }
+  .methodologies-page > .analytics-consent { width: auto; font-size: 13px; padding: 3px 10px; margin-top: 4px; }
+}
+@media (min-width: 1100px) {
+  body.methodologies-page { padding-top: 77px !important; }
+}
+@media (max-height: 740px) and (min-width: 780px) {
+  .methodologies-page .team-flow-header { padding: 9px 14px; }
+  .methodologies-page .team-flow-controls button { padding: 6px 9px; }
+  .methodologies-page .team-flow-status { padding: 7px 12px; }
+}
+@media (max-height: 660px) {
+  .methodologies-page:has(.team-flow-article:not([hidden])) > .analytics-consent { z-index: auto; }
+}

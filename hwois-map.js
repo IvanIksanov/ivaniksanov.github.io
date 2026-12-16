@@ -82,13 +82,13 @@
       hint: 'Кто уточнит спорные случаи? Например, действует ли скидка на доставку?' },
     { id: 'design', title: 'Дизайн', kind: 'work', x: 650, y: 170, roles: ['designer', 'business-analyst', 'frontend-developer'], detail: 'На макете показывают, что увидит пользователь и как экран отреагирует на его действия.',
       hint: 'Если готовые элементы уже есть, кто сможет собрать из них экран или описать его состояния?' },
-    { id: 'system', title: 'Системный анализ', kind: 'work', x: 650, y: 390, roles: ['system-analyst', 'business-analyst'], detail: 'Здесь описывают, какие данные одна система запрашивает у другой и что получает в ответ.',
+    { id: 'system', title: 'Системный анализ', kind: 'work', x: 650, y: 390, roles: ['system-analyst', 'business-analyst'], detail: 'В Confluence аналитик описывает, как система должна вести себя при сбое. В Swagger сверяет контракт API — какие данные отправить и какой ответ ожидать.',
       hint: 'Кто определит, какие поля обязательны и что вернёт сервис при ошибке?' },
     { id: 'development', title: 'Разработка', kind: 'work', x: 915, y: 390, requiredRoles: ['developer', 'frontend-developer'], replacements: {}, detail: 'Команда превращает требования и макет в работающую функцию.',
       hint: 'Кто напишет код на сервере, а кто свяжет с ним кнопки и поля на экране?' },
     { id: 'test-design', title: 'Подготовка проверок', kind: 'test', x: 650, y: 610, roles: ['tester', 'business-analyst'], detail: 'До начала проверок команда решает, какие действия выполнить и какой результат ожидать.',
       hint: 'Кто по требованиям подберёт примеры для обычных и ошибочных действий?' },
-    { id: 'unit', title: 'Модульные проверки', kind: 'test', x: 915, y: 610, roles: ['tester'], detail: 'Здесь проверяют одну часть программы отдельно от остальных. Например, правильно ли она считает скидку.',
+    { id: 'unit', title: 'Модульные проверки', kind: 'test', x: 915, y: 610, roles: ['tester'], detail: 'Разработчики пишут модульные тесты для отдельных функций. В этом задании тестировщик дополнительно проверяет готовый компонент на стенде. Например, верно ли сервис считает скидку.',
       hint: 'Кто сможет проверить готовый модуль на стенде, пока работа над остальными частями продолжается?' },
     { id: 'integration', title: 'Интеграционные', kind: 'test', x: 1180, y: 610, roles: ['tester', 'developer', 'frontend-developer', 'system-analyst'], detail: 'Здесь проверяют, как части приложения работают вместе. Например, получает ли экран цену, которую вернул сервер.',
       hint: 'Кто сможет сравнить отправленные данные с тем, что получила другая сторона?' },
@@ -476,10 +476,15 @@
   window.addEventListener('blur', () => setMapScrollActive(false));
 
   const toolbar = frame.querySelector('.team-flow-toolbar');
+  function sizeToolbar() {
+    workspace.style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px');
+  }
+  sizeToolbar();
+  new ResizeObserver(sizeToolbar).observe(toolbar);
   const mapBounds = () => ({ left: 0, top: scenarioIndex === 9 ? -300 : branchEnabled() ? -90 : 0, right: 2700, bottom: 800 });
   function mapOverview() {
     const box = mapBounds();
-    const availableHeight = Math.max(1, viewport.clientHeight - toolbar.offsetHeight - 24);
+    const availableHeight = Math.max(1, viewport.clientHeight - 12);
     const scale = Math.max(.01, Math.min(.4, (viewport.clientWidth - 16) / box.right,
       availableHeight / (box.bottom - box.top)));
     return { scale, y: (availableHeight - (box.top + box.bottom) * scale) / 2 + 6 };
@@ -1182,6 +1187,161 @@
       : 'Место на карте освободилось. Если замены нет, релиз остановится на этом этапе.', 'team-flow-article__hint'));
   }
 
+  const explanations = [
+    null,
+    ['Первый релиз', 'Соберите команду', 'Магазину нужен работающий заказ. Сначала договоритесь о правилах, затем подготовьте экран, код и проверки. В конце команда выпускает версию и передаёт её поддержке.', 'На одном этапе у каждого участника своя обязанность. Порядок портретов не важен. Этапы, которые идут одновременно, требуют разных людей.'],
+    ['Каталог не открывается', 'Ошибка 500 после обновления', 'Сервер не смог обработать запрос. Сравните ожидаемый ответ API с фактическим и найдите причину ошибки в обработчике.', 'После исправления повторите проблемный запрос. Затем убедитесь, что из каталога по-прежнему можно перейти к товару и положить его в корзину.'],
+    ['Устаревший экран', 'Оплата работает, оформление устарело', 'Сначала выясните, какой вариант экрана утвердили. Обновите макет и перенесите изменения в интерфейс.', 'Сравните экран с макетом и отдельно проверьте, что покупатель по-прежнему может оплатить заказ.'],
+    ['Скидка на доставку', 'Сверьте расчёт с условиями акции', 'Товар стоит 1 000 ₽, доставка — 200 ₽. Скидка 10 % действует только на товар. Покупатель должен заплатить 1 100 ₽. Если применить скидку ко всей сумме, получится 1 080 ₽.', 'Уточните правило и исправьте формулу. Проверьте этот заказ ещё раз, затем попробуйте заказ без скидки.'],
+    ['Замена дизайнера', 'Дизайнер на больничном', 'Готовые кнопки и поля уже есть в дизайн-системе. Нужно собрать из них экран и описать, что увидит покупатель при ошибке.', 'Проверьте, кому знакомы компоненты и кто свободен, пока идут системный анализ и подготовка проверок.'],
+    ['Загрузка команды', 'Один человек на двух этапах', 'Подготовка проверок, дизайн и системный анализ идут параллельно. Если за две задачи отвечает один человек, одна из них будет ждать.', 'Назначьте ведущего планирования. Затем проверьте параллельные этапы. По правилам тренажёра один сотрудник может взять на себя не более двух дополнительных обязанностей за релиз.'],
+    ['Найм', 'Одна вакансия на три роли', 'Ушли бэкенд-разработчица, бизнес-аналитик и релиз-менеджер. Денег хватит на один найм. Найдите работу, которую никто из оставшихся сотрудников выполнить не может.', 'Обязанности ушедших коллег распределите между доступными людьми. Учитывайте приёмку, организацию выпуска и передачу в поддержку. Выбор кандидата можно изменить.'],
+    ['Демонстрация', 'Показ заказчику перед выпуском', 'Приёмка подтверждает выполнение требований. На демонстрации команда показывает рабочий сценарий, отвечает на вопросы заказчика и записывает замечания.', 'После показа менеджер проекта остаётся с заказчиком. Для организации выпуска понадобится другой участник.'],
+    ['Две команды', 'Когда заказ действительно подтверждён?', 'Магазин принимает оплату, а служба доставки бронирует время. Оплата может пройти ещё до ответа службы доставки. Обещать покупателю выбранный интервал пока рано.', 'Красные значки показывают разногласия. После общей встречи проверьте три состояния бронирования — ожидание, подтверждение и отказ. Расставлять людей в верхнем ряду не нужно.'],
+    ['Ошибка шлюза', 'Оформление заказа возвращает 502', 'В этом случае сервис переехал, а шлюз по-прежнему отправляет запросы по старому адресу. Код магазина не менялся.', 'Сверьте новый адрес, исправьте маршрут и повторите запрос. Проверьте соседние маршруты и доступность оформления после обновления настроек.'],
+    ['Прибавка к зарплате', 'Четыре просьбы, одна прибавка', 'Два сотрудника готовы подождать, у двух есть предложения о работе. Сравните последствия ухода каждого из них для ближайшего выпуска.', 'Сначала посмотрите, на каких этапах заменить человека некем. После решения проверьте портреты на карте и перераспределите обязанности.'],
+    ['Новый квартал', 'Возврат товара и новый экран', 'Нужно согласовать с заказчиком новые условия возврата и собрать экран из уже готовых компонентов. Решите, какую работу коллеги смогут подхватить.', 'Проверьте, кто вправе согласовать новые правила на приёмке. Учтите, что релиз-менеджер уже покинул команду.'],
+    ['ИИ и бюджет', 'Как сохранить доступ к рабочей базе', 'Для выпуска нужно перенести данные. В этой команде доступ к рабочей базе есть только у DevOps-инженера. На его прибавку нужно найти 90 000 ₽ в месяц.', 'Вычтите из зарплаты сотрудника стоимость автоматизации. Даже если денег хватает, проверьте, какие действия останутся за людьми и какие стенды доступны ИИ.']
+  ];
+  const info = document.getElementById('release-info');
+  const infoButton = window.QAToDevTeamFlowFrame.mountInfo(frame, info, () => {
+    const [title, goal, example, guidance] = explanations[scenarioIndex];
+    document.getElementById('release-info-title').textContent = `Задание ${scenarioIndex} · ${title}`;
+    const body = info.querySelector('.methodology-info__body');
+    const heading = document.createElement('strong');
+    heading.textContent = goal;
+    const steps = document.createElement('h5');
+    steps.textContent = 'Что сделать на карте';
+    body.replaceChildren(heading, paragraph(example), steps, paragraph(taskHelp()), paragraph(guidance));
+    if (branchEnabled()) {
+      body.append(paragraph('После срочного исправления (Hotfix) выполните повторную проверку и регресс. Состав выпуска изменится. После выкладки проведите короткую проверку основных функций (Smoke).'));
+    }
+    body.append(paragraph('Нажмите на этап, чтобы увидеть обязанности участников и примеры инструментов.'));
+  });
+
+  // Ключ — обязанность на этапе. Исполнитель может меняться по правилам задания.
+  const stageWork = {
+    idea: {
+      owner: ['Выбрать проблему покупателя и определить, какой результат нужен к выпуску', 'Jira', 'Confluence'],
+      'scrum-master': ['Проверить загрузку команды и помочь распределить параллельные задачи', 'Jira', 'Confluence']
+    },
+    business: { 'business-analyst': ['Уточнить у заказчика условия и записать их на примерах заказов', 'Confluence', 'Jira'] },
+    design: { designer: ['Подготовить макет экрана и показать состояния загрузки, успеха и ошибки', 'Figma', 'Jira'] },
+    system: { 'system-analyst': ['Описать поля запроса, формат ответа и коды ошибок сервиса', 'Swagger', 'Confluence'] },
+    development: {
+      developer: ['Реализовать серверные правила и обработку запросов', 'Spring Boot', 'IntelliJ IDEA'],
+      'frontend-developer': ['Связать элементы экрана с API и показать результат покупателю', 'React', 'DevTools']
+    },
+    'test-design': { tester: ['Подобрать тестовые данные и записать шаги и ожидаемые результаты', 'Confluence', 'TestRail'] },
+    unit: { tester: ['Вызвать готовый компонент на стенде и сверить результат с ожидаемым', 'Postman', 'Swagger'] },
+    integration: {
+      tester: ['Сравнить запросы и ответы сервисов с контрактом', 'Postman', 'Swagger'],
+      developer: ['Проверить, что магазин правильно обработал ответ доставки', 'Kibana', 'Postman'],
+      'frontend-developer': ['Сверить надпись на экране со статусом бронирования', 'React', 'DevTools']
+    },
+    'system-test': { tester: ['Пройти путь от корзины до подтверждения заказа и повторить его со сбоем оплаты', 'Selenium', 'TestRail'] },
+    acceptance: {
+      tester: ['Показать результаты проверок и оставшиеся риски', 'Jira', 'TestRail'],
+      'business-analyst': ['Сверить поведение продукта с согласованными правилами', 'Confluence', 'TestRail'],
+      owner: ['Решить, достигнута ли цель и можно ли принять результат', 'Jira', 'Confluence']
+    },
+    demo: {
+      owner: ['Объяснить заказчику, какую проблему решает обновление', 'Confluence', 'Jira'],
+      'business-analyst': ['Разобрать спорные условия и записать уточнения', 'Confluence', 'Jira'],
+      'project-manager': ['Договориться о сроках доработок и назначить ответственных', 'Jira', 'Confluence'],
+      tester: ['Подготовить заказ на стенде и показать рабочий сценарий', 'Postman', 'DevTools']
+    },
+    retro: {
+      'scrum-master': ['Дать слово обеим командам и помочь выбрать улучшение процесса', 'Confluence', 'Jira'],
+      'project-manager': ['Зафиксировать сроки и ответственных за исправления', 'Jira', 'Confluence'],
+      'release-manager': ['Согласовать порядок обновления двух сервисов и план отката', 'GitLab CI', 'Confluence']
+    },
+    release: {
+      developer: ['Проверить, что в сборку вошли нужные серверные изменения', 'Git', 'GitLab CI'],
+      'frontend-developer': ['Проверить версию интерфейса и совместимость с API', 'GitLab CI', 'Swagger'],
+      'release-manager': ['Согласовать окно выпуска и подготовить план отката', 'Jira', 'Confluence'],
+      'project-manager': ['Согласовать время выпуска и порядок действий при сбое', 'Jira', 'Confluence'],
+      tester: ['Подтвердить результаты проверок именно для этой сборки', 'GitLab CI', 'TestRail'],
+      devops: ['Развернуть проверенную сборку и проверить запуск сервиса', 'Kubernetes', 'Grafana'],
+      'system-analyst': ['Сверить контракт API с версией сервиса перед выпуском', 'Swagger', 'Confluence'],
+      designer: ['Сверить экран оплаты в сборке с утверждённым макетом', 'Figma', 'DevTools'],
+      'business-analyst': ['Сверить сумму заказа с согласованными условиями акции', 'Confluence', 'TestRail']
+    },
+    smoke: { tester: ['Сразу после выкладки проверить, что каталог открывается и заказ можно оформить', 'Selenium', 'Postman'] },
+    regression: { tester: ['Повторить связанные проверки корзины, оплаты и доставки', 'Selenium', 'TestRail'] },
+    support: { 'release-manager': ['Передать поддержке список изменений, известные проблемы и порядок обращения к команде', 'Confluence', 'Jira'] },
+    'delivery-plan': { owner: ['Выбрать, какие интервалы доставки можно предложить покупателю', 'Jira', 'Confluence'] },
+    'delivery-rules': { 'business-analyst': ['Зафиксировать, в какой момент время закрепляется за покупателем', 'Confluence', 'Jira'] },
+    'delivery-design': { designer: ['Показать, что увидит покупатель, если интервал занят', 'Figma', 'Confluence'] },
+    'delivery-api': { developer: ['Вернуть магазину фактический статус бронирования', 'Spring Boot', 'Swagger'] }
+  };
+  const fixWork = {
+    2: {
+      developer: ['Исправить обработку запроса каталога, который приводит к ошибке 500', 'IntelliJ IDEA', 'Spring Boot'],
+      'system-analyst': ['Сверить ответ каталога с контрактом API', 'Swagger', 'Confluence']
+    },
+    3: {
+      designer: ['Уточнить макет экрана оплаты', 'Figma', 'Jira'],
+      'frontend-developer': ['Обновить компоненты экрана оплаты', 'React', 'Figma']
+    },
+    4: {
+      'business-analyst': ['Записать пример заказа, в котором доставка оплачивается полностью', 'Confluence', 'TestRail'],
+      developer: ['Исключить стоимость доставки из расчёта скидки', 'Spring Boot', 'JUnit 5']
+    },
+    10: {
+      'system-analyst': ['Сверить адрес сервиса с описанием API', 'Swagger', 'Confluence'],
+      devops: ['Обновить маршрут шлюза и проверить доступность сервиса', 'Kubernetes', 'Grafana']
+    }
+  };
+  const confirmWork = {
+    2: ['Повторить запрос каталога и проверить, что вместо ошибки 500 вернулся список товаров', 'Postman', 'Kibana'],
+    3: ['Открыть экран оплаты и сравнить его с новым макетом', 'Figma', 'DevTools'],
+    4: ['Проверить, что скидка уменьшила цену товаров, а стоимость доставки осталась прежней', 'Postman', 'TestRail'],
+    10: ['Повторить оформление заказа и убедиться, что шлюз больше не возвращает ошибку 502', 'Postman', 'Kibana']
+  };
+
+  function contribution(stage, slot, role) {
+    if (isAutomated(role) && currentAutomation().stage === stage.id) {
+      const tools = { business: ['Confluence', 'Jira'], system: ['Swagger', 'Confluence'], 'test-design': ['GitLab CI', 'TestRail'] };
+      return [currentAutomation().work, ...tools[stage.id]];
+    }
+    if (stage.id === 'hotfix') return fixWork[scenarioIndex][slot];
+    if (stage.id === 'retesting') return confirmWork[scenarioIndex];
+    if (stage.id === 'design' && role !== 'designer') return ['Собрать экран из готовых компонентов и сверить состояния с требованиями', 'Figma', 'Confluence'];
+    if (stage.id === 'support' && scenarioIndex === 7) return ['Распределить обращения и договориться с поддержкой о сроках ответа', 'Jira', 'Confluence'];
+    if (stage.id === 'integration' && scenarioIndex === 9) {
+      if (slot === 'tester') return ['Проверить путь от выбора интервала до подтверждения доставки', 'Postman', 'Swagger'];
+      if (role === 'system-analyst') return [slot === 'developer' ? 'Проверить формат ответа службы доставки' : 'Сверить статусы API с состояниями экрана', 'Swagger', 'Confluence'];
+    }
+    if (stage.id === 'acceptance' && scenarioIndex === 12 && slot === 'business-analyst') {
+      return ['Согласовать с заказчиком новые правила возврата и сверить их с результатом', 'Confluence', 'TestRail'];
+    }
+    if (stage.id === 'release' && slot === 'devops') {
+      if (scenarioIndex === 13) return ['Перенести данные в рабочую базу и проверить результат миграции', 'PostgreSQL', 'GitLab CI'];
+      if (scenarioIndex === 10 && repeatingRelease()) return ['Применить новый маршрут шлюза и проверить доступность сервиса', 'Kubernetes', 'Grafana'];
+    }
+    return stageWork[stage.id][slot];
+  }
+
+  function stageDuties(stage) {
+    // Карту службы доставки показываем для контекста, ею управляет соседняя команда.
+    const slots = stage.peer ? Object.keys(stageWork[stage.id]) : stageRoles(stage);
+    const { mapping } = matchStageRoles(stage);
+    const used = new Set(Object.values(mapping).filter(role => presence[role] === 'active'));
+    const entries = slots.map(slot => {
+      const available = stage.peer ? [slot] : allowedRoles(stage, slot).filter(role => presence[role] === 'active');
+      const assigned = !stage.peer && available.includes(mapping[slot]) && slots.find(key => mapping[key] === mapping[slot]) === slot;
+      const example = available.find(role => !used.has(role));
+      const role = assigned ? mapping[slot] : example || slot;
+      used.add(role);
+      const [duty, ...tools] = contribution(stage, slot, role);
+      const suffix = stage.peer ? ' · доставка' : !assigned && !example ? ' · нужен специалист' : '';
+      const name = assigned || example ? participantName(role) : roleNames.get(role);
+      return { role, name: name + suffix, duty, tools };
+    });
+    return window.QAToDevTeamFlowFrame.dutyList(entries);
+  }
+
   function renderStageArticle(stage) {
     articleContent.scrollTop = 0;
     articleTitle.textContent = stage.title;
@@ -1236,6 +1396,11 @@
       }
     }
     articleContent.append(paragraph(hint, 'team-flow-article__hint'));
+    const label = document.createElement('h5');
+    label.textContent = stage.peer ? 'Команда доставки' : 'Кто что делает';
+    const note = stage.peer ? 'Этих участников назначает служба доставки.'
+      : 'Для свободных мест показан пример. Инструменты в вашей команде могут отличаться.';
+    articleContent.append(label, stageDuties(stage), paragraph(note));
   }
 
   function openArticle(type, id) {
@@ -1468,6 +1633,7 @@
   function updateControls() {
     payButton.hidden = !isSalaryRound() && scenarioIndex !== 13;
     payButton.textContent = scenarioIndex === 13 ? 'ИИ и бюджет' : 'Зарплаты';
+    infoButton.disabled = running || scenarioComplete;
     payButton.disabled = running || scenarioComplete;
     runButton.disabled = running || scenarioComplete;
     runButton.textContent = branchEnabled() && waveIndex === hotfixWaveIndex ? '▶ Начать исправление'
@@ -1681,7 +1847,7 @@
     const focus = stageById.get(skippedAhead(next) ? 'idea' : startsAfterSmoke() ? 'smoke' : next === 8 ? 'acceptance' : hasPlanning(next) ? 'idea' : 'business');
     if (next === 9) showJointMap();
     else if (next === 8 && !skippedAhead(next)) {
-      const scale = Math.min(.86, viewport.clientWidth / 620, (viewport.clientHeight - toolbar.offsetHeight) / 660);
+      const scale = Math.min(.86, viewport.clientWidth / 620, viewport.clientHeight / 660);
       motion.focus(1840, 382, true, scale);
     } else motion.focus(focus.x, focus.y, true);
     saveState();
@@ -1758,6 +1924,7 @@
     const node = document.createElement('button');
     node.type = 'button';
     node.className = 'team-flow-node';
+    node.dataset.stage = stage.id;
     node.dataset.kind = stage.kind;
     if (stage.joint) node.dataset.team = stage.peer ? 'delivery' : 'joint';
     if (stage.optional) node.dataset.optional = 'true';
@@ -2237,15 +2404,15 @@
     }
   }
   frame.addEventListener('wheel', event => {
-    if (picker.open || payDialog.open || !completion.hidden || !mapScrollActive || viewport.contains(event.target) || articleContent.contains(event.target)) return;
+    if (picker.open || info.open || payDialog.open || !completion.hidden || !mapScrollActive || viewport.contains(event.target) || articleContent.contains(event.target)) return;
     event.preventDefault();
   }, { passive: false });
   frame.addEventListener('touchmove', event => {
-    if (picker.open || payDialog.open || !completion.hidden || !mapScrollActive || viewport.contains(event.target) || articleContent.contains(event.target)) return;
+    if (picker.open || info.open || payDialog.open || !completion.hidden || !mapScrollActive || viewport.contains(event.target) || articleContent.contains(event.target)) return;
     event.preventDefault();
   }, { passive: false });
   frame.addEventListener('keydown', event => {
-    if (picker.open || payDialog.open) return;
+    if (picker.open || info.open || payDialog.open) return;
     if (event.key === 'Escape' && frame.classList.contains('is-expanded')) {
       if (document.fullscreenElement !== frame) setExpanded(false);
       return;
@@ -2367,7 +2534,8 @@
       progress[stage.id] = 'idle';
       staleBlock = true;
     });
-    selected = saved.selected && (saved.selected.type === 'role' ? rolePanels.has(saved.selected.id) : stageById.has(saved.selected.id)) ? saved.selected : null;
+    selected = saved.selected && (saved.selected.type === 'role' ? rolePanels.has(saved.selected.id)
+      : stageById.has(saved.selected.id) && visibleStage(stageById.get(saved.selected.id))) ? saved.selected : null;
     if (scenarioIndex === 9 && !saved.camera) showJointMap(false);
     else motion.restore(saved.camera || { x: 0, y: 0, scale: .78 });
     if (staleBlock) { statusLine.textContent = 'Теперь роли подходят. Нажмите «Продолжить релиз».'; statusLine.dataset.tone = ''; }

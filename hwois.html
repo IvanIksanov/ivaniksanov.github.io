@@ -28,7 +28,7 @@
     <script src="auth.bootstrap.shared.js?v=8.9.7"></script>
     <link rel="stylesheet" href="header.css?v=8.9.48">
     <link rel="stylesheet" href="styles.css?v=20261026-1">
-    <link rel="stylesheet" href="hwois-map.css?v=20261213-42">
+    <link rel="stylesheet" href="hwois-map.css?v=20261216-3">
     <link rel="stylesheet" href="hwois-team-photo.css?v=20261026-1">
     <link rel="icon" href="img/QAtoDev_small_main.png" sizes="100x100" type="image/png">
     <script src="favicon.shared.js?v=1"></script>
@@ -40,116 +40,31 @@
 <body class="hwois-page">
 
 <script src="site-header.shared.js?v=4"></script>
-<h1 class="hwois-page-title">Кто такой тестировщик и чем он занимается в 2026 году?</h1>
+<h1 class="hwois-page-title">Кто такой тестировщик и чем он занимается в <span id="article-year">2026</span> году?</h1>
+<script>
+    (() => {
+        const year = document.getElementById('article-year');
+        const description = document.querySelector('meta[name="description"]');
+        let timer;
+        function updateYear() {
+            const now = new Date();
+            const current = now.getFullYear();
+            year.textContent = current;
+            description.content = description.content.replace(/в \d{4} году/, 'в ' + current + ' году');
+            clearTimeout(timer);
+            const tomorrow = new Date(current, now.getMonth(), now.getDate() + 1);
+            timer = setTimeout(updateYear, tomorrow - now);
+        }
+        updateYear();
+        window.addEventListener('pageshow', updateYear);
+        document.addEventListener('visibilitychange', updateYear);
+    })();
+</script>
 
-<!-- Карточки ролей скрыты, но остаются источником описаний для фотографии команды и игры. -->
-<section id="team" class="article" hidden>
-    <div class="sdlc-trainer" data-stage-storage-key="hwois-team-stage" aria-live="polite">
-        <div class="trainer-intro">
-            <h3>Кто работает над продуктом</h3>
-            <p>Прежде чем познакомиться с обязанностями тестировщика, давайте узнаем, кто ещё входит в IT-команду и за что отвечает каждый её участник.</p>
-        </div>
-
-        <div class="sdlc-layout">
-            <div class="stage-scheme" role="tablist" aria-label="Участники команды разработки">
-                <div class="stage-list">
-                    <button class="stage-node is-active" type="button" data-stage="owner" role="tab" aria-selected="true">Владелец продукта</button>
-                    <button class="stage-node" type="button" data-stage="business-analyst" role="tab" aria-selected="false">Бизнес-аналитик</button>
-                    <button class="stage-node" type="button" data-stage="designer" role="tab" aria-selected="false">Дизайнер</button>
-                    <button class="stage-node" type="button" data-stage="system-analyst" role="tab" aria-selected="false">Системный аналитик</button>
-                    <button class="stage-node" type="button" data-stage="developer" role="tab" aria-selected="false">Бэкенд-разработчик</button>
-                    <button class="stage-node" type="button" data-stage="frontend-developer" role="tab" aria-selected="false">Фронтенд-разработчик</button>
-                    <button class="stage-node" type="button" data-stage="tester" role="tab" aria-selected="false">Тестировщик</button>
-                    <button class="stage-node" type="button" data-stage="release-manager" role="tab" aria-selected="false">Релиз-менеджер</button>
-                    <button class="stage-node" type="button" data-stage="project-manager" role="tab" aria-selected="false">Менеджер проекта</button>
-                    <button class="stage-node" type="button" data-stage="devops" role="tab" aria-selected="false">DevOps-инженер</button>
-                    <button class="stage-node" type="button" data-stage="scrum-master" role="tab" aria-selected="false">Scrum-мастер</button>
-                </div>
-            </div>
-
-            <div class="stage-details-frame">
-                <div class="stage-details">
-                    <article class="stage-panel is-active" data-stage="owner" role="tabpanel" data-gender="male">
-                        <img src="img/cover/product_owner.jpg" alt="Обсуждение идеи продукта">
-                        <div class="stage-panel__heading"><h4>Владелец продукта</h4><span class="team-topic-chip" data-topic="product">Продукт · цели</span></div>
-                        <p>Эту роль также называют Product Owner. Владелец продукта определяет, какую пользу продукт должен принести пользователям, расставляет приоритеты в бэклоге и решает, какие задачи команда возьмёт в работу.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> уточняет ожидаемый результат и критерии приёмки задачи.</p>
-                        <p><strong>Как бывает в команде:</strong> кажется, что владелец продукта постоянно на встречах. Он обсуждает с заказчиком цели продукта, а с соседними командами — общую функцию, которую нужно внедрить без конфликтов между сервисами.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="business-analyst" role="tabpanel" data-gender="female">
-                        <img src="img/cover/book_store.webp" alt="Анализ потребностей бизнеса">
-                        <div class="stage-panel__heading"><h4>Бизнес-аналитик</h4><span class="team-topic-chip" data-topic="business">Бизнес-логика</span></div>
-                        <p>Выясняет потребности бизнеса и пользователей, описывает бизнес-процессы и правила, по которым должен работать продукт.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> разбирает пользовательские сценарии и спорные места в требованиях. Например, после найденной на Smoke лишней скидки на доставку исправит ошибочное бизнес-требование и передаст его разработчику.</p>
-                        <p><strong>Как бывает в команде:</strong> её тоже трудно поймать между встречами, но она поможет разобраться в недочёте требований. Иногда уже готовое поведение оказывается полезнее первоначального замысла — тогда команда согласует изменение требований, а не просто объявляет ошибку нормой.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="designer" role="tabpanel" data-gender="female">
-                        <img src="img/cover/designer.jpg" alt="Проектирование будущего продукта">
-                        <div class="stage-panel__heading"><h4>Дизайнер</h4><span class="team-topic-chip" data-topic="interface">Дизайн · интерфейс</span></div>
-                        <p>Продумывает пользовательский путь и создаёт макеты интерфейса: расположение элементов, состояния экранов и поведение при разных действиях.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> уточняет ожидаемый вид и поведение интерфейса, в том числе ошибки и пустые состояния. Если макет экрана оплаты остался в старом стиле, обновит его под новую дизайн-систему и передаст разработчику.</p>
-                        <p><strong>Как бывает в команде:</strong> дизайнер приносит три макета, команда голосует в чате за понравившийся и обсуждает, какой вариант удобнее пользователю. Тестировщик заодно спрашивает, как будут выглядеть ошибки и пустой экран.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="system-analyst" role="tabpanel" data-gender="male">
-                        <img src="img/cover/SA_step.png" alt="Проектирование работы системы">
-                        <div class="stage-panel__heading"><h4>Системный аналитик</h4><span class="team-topic-chip" data-topic="backend">Бэкенд · API</span></div>
-                        <p>Переводит бизнес-требования в детали реализации: описывает данные, интерфейсы, интеграции и поведение системы в разных ситуациях.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> уточняет ответы API, ограничения и пограничные случаи для проверок. Например, поможет найти причину ошибки 500 после изменения API.</p>
-                        <p><strong>Как бывает в команде:</strong> документация ещё не успела за изменениями, и не все детали описаны. Аналитик помогает выяснить, через какой endpoint идёт запрос, что вернёт сервер и какие данные должны оказаться в базе.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="developer" role="tabpanel" data-gender="female">
-                        <img src="img/cover/DEV_step.png" alt="Разработка функциональности">
-                        <div class="stage-panel__heading"><h4>Бэкенд-разработчик</h4><span class="team-topic-chip" data-topic="development">Сервер · код</span></div>
-                        <p>Пишет серверную логику и API, работает с базой данных, исправляет ошибки и проверяет свою реализацию.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> воспроизводит баги, обсуждает причины и проверяет исправления.</p>
-                        <p><strong>Как бывает в команде:</strong> исправила один баг, а рядом неожиданно появились три новых. Это повод проверить связанные сценарии и вместе найти причину. Если она занята срочным исправлением, лучше прийти с чёткими шагами воспроизведения и выбрать подходящий момент для обсуждения.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="frontend-developer" role="tabpanel" data-gender="male">
-                        <img class="stage-panel__team-crop" src="img/cover/Team_QAtoDev.jpg" loading="lazy" style="object-position: 92% 55%" alt="Фронтенд-разработчик в команде">
-                        <div class="stage-panel__heading"><h4>Фронтенд-разработчик</h4><span class="team-topic-chip" data-topic="interface">Интерфейс · браузер</span></div>
-                        <p>Превращает макеты в работающие страницы: пишет код интерфейса, показывает данные от API и настраивает действия пользователя.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> проверяет поведение кнопок и форм, ошибки на экране и работу страницы на разных размерах экрана.</p>
-                        <p><strong>Как бывает в команде:</strong> на компьютере кнопка выглядит хорошо, а на телефоне перекрывает текст. Тестировщик показывает проблему, дизайнер уточняет макет, а фронтенд-разработчик исправляет отображение.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="tester" role="tabpanel" data-gender="male">
-                        <img src="img/cover/TST_step.png" alt="Проверка продукта">
-                        <div class="stage-panel__heading"><h4>Тестировщик</h4><span class="team-topic-chip" data-topic="testing">Проверки · регресс</span></div>
-                        <p>Изучает требования, готовит сценарии и данные, проверяет продукт, описывает дефекты и повторно проверяет исправления.</p>
-                        <p><strong>Вместе с командой:</strong> заранее замечает неоднозначности и помогает понять, готова ли функция к выпуску.</p>
-                        <p><strong>Как бывает в команде:</strong> большую функцию делят на части между тестировщиками. Один из них становится <strong>feature lead</strong>: держит в голове всю функцию, ходит на синхронизации и собирает общую картину, пока коллеги глубоко проверяют свои части.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="release-manager" role="tabpanel" data-gender="male">
-                        <img src="img/cover/release-master.jpg" alt="Подготовка выпуска продукта">
-                        <div class="stage-panel__heading"><h4>Релиз-менеджер</h4><span class="team-topic-chip" data-topic="release">Релиз · выпуск</span></div>
-                        <p>Координирует выпуск новой версии: согласует состав релиза, время развёртывания, проверки и план отката на случай проблемы.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> сверяет результаты проверок перед релизом и после него.</p>
-                        <p><strong>Как бывает в команде:</strong> на утреннем <strong>дейли</strong> — короткой командной планёрке — напоминает, сколько времени осталось до релиза и какие задачи ещё не готовы. Со стороны может казаться, что он всех подгоняет, но ему важно увидеть риск заранее.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="project-manager" role="tabpanel" data-gender="female">
-                        <img class="stage-panel__team-crop" src="img/cover/Team_QAtoDev.jpg" loading="lazy" style="object-position: 100% 8%" alt="Менеджер проекта в команде">
-                        <div class="stage-panel__heading"><h4>Менеджер проекта</h4><span class="team-topic-chip" data-topic="process">План · сроки</span></div>
-                        <p>Помогает команде планировать работу: следит за сроками, зависимостями задач и договорённостями между участниками проекта.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> учитывает время на проверки и помогает заранее сообщить о риске, если задача задерживается.</p>
-                        <p><strong>Как бывает в команде:</strong> одна команда ждёт API от другой, а срок уже близко. Менеджер проекта помогает согласовать новый план. Приоритеты продукта определяет владелец продукта, а сам выпуск координирует релиз-менеджер.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="devops" role="tabpanel" data-gender="male">
-                        <img class="stage-panel__team-crop" src="img/cover/Team_QAtoDev.jpg" loading="lazy" style="object-position: 75% 14%" alt="DevOps-инженер в команде">
-                        <div class="stage-panel__heading"><h4>DevOps-инженер</h4><span class="team-topic-chip" data-topic="backend">Сборка · стенды</span></div>
-                        <p>Помогает автоматически собирать и развёртывать приложение, настраивает окружения и наблюдение за работой системы. Конкретные задачи зависят от команды.</p>
-                        <p><strong>Вместе с тестировщиком:</strong> выясняет, какая версия попала на тестовый стенд, доступны ли нужные сервисы и не связана ли ошибка с окружением.</p>
-                        <p><strong>Как бывает в команде:</strong> проверка не проходит, хотя бэкенд-разработчик уже исправила код. DevOps-инженер помогает обнаружить, что на стенде ещё работает старая версия приложения.</p>
-                    </article>
-                    <article class="stage-panel" data-stage="scrum-master" role="tabpanel" data-gender="male">
-                        <img src="img/cover/scrum-master.jpg" alt="Команда обсуждает работу над продуктом">
-                        <div class="stage-panel__heading"><h4>Scrum-мастер</h4><span class="team-topic-chip" data-topic="process">Команда · процесс</span></div>
-                        <p>Помогает команде замечать помехи и улучшать совместную работу. Может сопровождать несколько команд или совмещать эту роль с работой тестировщика либо релиз-менеджера; совмещение с владельцем продукта тоже встречается, но может привести к конфликту интересов.</p>
-                        <p><strong>Как бывает в команде:</strong> предлагает на <strong>ретроспективе спринта</strong> записать на зелёных карточках, что удалось, а на красных — что мешало, и выбрать улучшение на следующий спринт. Иногда предлагает мозговой штурм. Когда релиз уже близко и все заняты, встречу лучше провести коротко и по делу — релиз-менеджер наверняка напомнит о сроках.</p>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Общие данные ролей для фотографии команды и игры. -->
+<div id="team-data"></div>
+<script src="team-roles.shared.js?v=1"></script>
+<script>window.QAToDevTeamRoles.mount('#team-data');</script>
 
 <section id="team-photo" class="article team-photo" aria-labelledby="team-photo-title">
     <div class="team-photo__heading">
@@ -289,129 +204,23 @@
 </section>
 
 
-<section id="team-flow" class="article" aria-labelledby="team-flow-title">
-    <div class="team-flow-frame">
-        <div class="team-flow-header">
-            <div>
-                <h3 id="team-flow-title">Команда на пути к релизу</h3>
-                <p id="team-flow-scenario">1/13 · Назначьте участников на каждый этап и запустите первый релиз.</p>
-            </div>
-            <div class="team-flow-controls">
-                <button id="team-flow-pay" type="button" aria-haspopup="dialog" aria-controls="team-flow-pay-dialog" hidden>Зарплаты</button>
-                <button id="team-flow-run" type="button">▶ Запустить релиз</button>
-                <button id="team-flow-reset" type="button">Сброс</button>
-            </div>
-        </div>
-        <div class="team-flow-workspace">
-            <div class="team-flow-viewport" id="team-flow-viewport" tabindex="0" aria-label="Карта этапов разработки. Нажмите на карту, чтобы управлять её прокруткой, или перетаскивайте для перемещения">
-                <div class="team-flow-canvas" id="team-flow-canvas">
-                    <svg class="team-flow-lines" id="team-flow-lines" viewBox="0 0 2700 800" aria-hidden="true">
-                        <defs>
-                            <marker id="team-flow-feedback-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" viewBox="0 0 12 12">
-                                <path d="M1 1 L10 6 L1 11 Z"></path>
-                            </marker>
-                            <marker id="team-flow-review-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" viewBox="0 0 12 12">
-                                <path d="M1 1 L10 6 L1 11 Z"></path>
-                            </marker>
-                        </defs>
-                    </svg>
-                    <div id="team-flow-nodes"></div>
-                </div>
-            </div>
-            <div class="team-flow-toolbar">
-                <div class="team-flow-zoom" aria-label="Масштаб и размер карты">
-                    <button type="button" id="team-flow-zoom-out" aria-label="Уменьшить карту" data-flow-icon="minus"></button>
-                    <button type="button" id="team-flow-zoom-in" aria-label="Увеличить карту" data-flow-icon="plus"></button>
-                    <button type="button" id="team-flow-fullscreen" aria-label="На весь экран" title="На весь экран" aria-pressed="false">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path class="expand" d="M14 10 21 3m-7 0h7v7M10 14 3 21m7 0H3v-7"/>
-                            <path class="collapse" d="M21 3 14 10m7 0h-7V3M3 21l7-7m-7 0h7v7"/>
-                        </svg>
-                    </button>
-                </div>
-                <div class="team-flow-bottom-bar" id="team-flow-bottom-bar">
-                    <button type="button" id="team-flow-team" aria-haspopup="dialog" aria-controls="team-flow-picker">IT Команда</button>
-                </div>
-                <div class="team-flow-tasks" id="team-flow-tasks" role="group" aria-label="Выбрать задание"></div>
-            </div>
-            <dialog class="team-flow-picker team-flow-pay" id="team-flow-pay-dialog" aria-labelledby="team-flow-pay-title">
-                <div class="team-flow-article__header">
-                    <h4 id="team-flow-pay-title">Пересмотр зарплат</h4>
-                    <button id="team-flow-pay-close" type="button" aria-label="Закрыть без изменений" data-flow-icon="close"></button>
-                </div>
-                <p class="team-flow-pay__intro">Выберите, кому добавить 30 000 ₽ в месяц. Те, у кого есть оффер, уйдут без прибавки. Остальные готовы подождать.</p>
-                <div class="team-flow-split" aria-live="polite" aria-atomic="true" hidden>
-                    <div class="team-flow-split__parts">
-                        <div><span>Прибавка DevOps</span><strong></strong></div>
-                        <div>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="5"/><path d="M12 7V3M10 3h4M8 12v2m8-2v2m-6 3h4"/></svg>
-                            <span>Оплата ИИ</span><strong></strong>
-                        </div>
-                        <div>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8"/><path d="M21 12h-5a2 2 0 0 0 0 4h5z"/></svg>
-                            <span>Остаток</span><strong></strong>
-                        </div>
-                    </div>
-                    <div class="team-flow-split__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <div class="team-flow-split__total"></div>
-                </div>
-                <div class="team-flow-pay__list" id="team-flow-pay-list" role="radiogroup" aria-label="Кому повысить зарплату"></div>
-                <div class="team-flow-pay__footer">
-                    <span id="team-flow-pay-budget" role="status"></span>
-                    <button type="button" id="team-flow-pay-apply">Повысить зарплату</button>
-                </div>
-            </dialog>
-            <dialog class="team-flow-picker" id="team-flow-picker" aria-labelledby="team-flow-picker-title">
-                <div class="team-flow-article__header">
-                    <h4 id="team-flow-picker-title">IT Команда</h4>
-                    <button type="button" id="team-flow-picker-close" aria-label="Закрыть окно выбора" data-flow-icon="close"></button>
-                </div>
-                <div class="team-flow-picker__body">
-                    <div class="team-flow-picker__team">
-                        <div class="team-flow-roster" id="team-flow-roster"></div>
-                    </div>
-                    <section id="team-flow-member-details" class="team-flow-picker__details" aria-labelledby="team-flow-member-title" hidden>
-                        <h5 id="team-flow-member-title" aria-live="polite"></h5>
-                        <p id="team-flow-member-brief"></p>
-                        <div id="team-flow-member-content" class="team-flow-article__content" tabindex="0"></div>
-                    </section>
-                </div>
-                <div class="team-flow-picker__actions" hidden>
-                    <span id="team-flow-choice-status" role="status"></span>
-                    <button id="team-flow-confirm-member" type="button" disabled>Назначить</button>
-                </div>
-            </dialog>
-            <aside class="team-flow-article" id="team-flow-article" aria-label="Подробности выбранного элемента" hidden>
-                <div class="team-flow-article__header">
-                    <h4 id="team-flow-article-title"></h4>
-                    <button id="team-flow-article-close" type="button" aria-label="Закрыть подробности" data-flow-icon="close"></button>
-                </div>
-                <div id="team-flow-article-content" class="team-flow-article__content"></div>
-            </aside>
-        </div>
-        <p class="team-flow-status" id="team-flow-status" role="status" aria-live="polite">Нажмите «+» над этапом, выберите участника и нажмите «Назначить».</p>
-        <div class="team-flow-complete" id="team-flow-complete" role="dialog" aria-modal="true" aria-labelledby="team-flow-complete-title" hidden>
-            <div class="team-flow-complete__card">
-                <span class="team-flow-complete__icon" aria-hidden="true" data-flow-icon="check"></span>
-                <h4 id="team-flow-complete-title"></h4>
-                <p id="team-flow-complete-text"></p>
-                <div class="team-flow-quality" hidden>
-                    <div class="team-flow-quality__heading">
-                        <strong>Качество релиза</strong>
-                        <strong id="team-flow-quality-score"></strong>
-                    </div>
-                    <div class="team-flow-quality__track" aria-hidden="true"><span></span></div>
-                    <p id="team-flow-quality-reason"></p>
-                </div>
-                <div class="team-flow-complete__actions">
-                    <button type="button" id="team-flow-complete-retry">Повторить задание</button>
-                    <button type="button" id="team-flow-complete-next"></button>
-                </div>
-                <div class="team-flow-complete__tasks" id="team-flow-complete-tasks" role="group" aria-label="Выбрать задание" hidden></div>
-            </div>
-        </div>
+<!-- Общий фрейм команды и релиза. -->
+<div id="team-flow-mount"></div>
+<dialog id="release-info" class="methodology-info" aria-labelledby="release-info-title">
+    <div class="team-flow-article__header">
+        <h4 id="release-info-title"></h4>
+        <button type="button" aria-label="Закрыть справку" data-flow-icon="close" autofocus></button>
     </div>
-</section>
+    <div class="methodology-info__body" tabindex="0"></div>
+</dialog>
+<script src="team-flow-frame.shared.js?v=3"></script>
+<script>
+    window.QAToDevTeamFlowFrame.render(document.getElementById('team-flow-mount'), {
+        title: 'Команда на пути к релизу',
+        scenario: '1/13 · Назначьте участников на каждый этап и запустите первый релиз.',
+        showPay: true
+    });
+</script>
 
 <section id="glossary" class="article">
     <div class="glossary-head">
@@ -688,7 +497,7 @@
 </script>
 
   <script src="map-motion.shared.js?v=20261213-2"></script>
-  <script src="hwois-map.js?v=20261213-43"></script>
+  <script src="hwois-map.js?v=20261216-2"></script>
   <script src="hwois-team-photo-contours.js?v=20261024-2"></script>
   <script src="hwois-team-photo.js?v=20261026-3"></script>
   <script src="hwois-gestures.js?v=1"></script>

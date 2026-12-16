@@ -436,12 +436,13 @@ html:has(.team-flow-picker[open]) { overflow-y: hidden; }
 }
 /* Keep the choice separate from the assignment. */
 .team-flow-picker__actions:not([hidden]) {
-  display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 12px;
+  display: grid; flex: none; align-items: center; column-gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   padding: 10px 14px; border-top: 1px solid color-mix(in srgb, var(--flow-border) 18%, transparent);
 }
-#team-flow-choice-status { font-size: .78rem; color: var(--flow-muted); overflow-wrap: anywhere; }
+#team-flow-choice-status { text-align: right; font-size: .78rem; color: var(--flow-muted); overflow-wrap: anywhere; }
 #team-flow-confirm-member {
-  flex: none; min-width: 112px; min-height: 38px; padding: 8px 16px; border: 0; border-radius: 999px;
+  grid-column: 2; min-width: 112px; min-height: 38px; padding: 8px 16px; border: 0; border-radius: 999px;
   background: #22815f; color: white; font: inherit; font-size: .83rem; font-weight: 700; cursor: pointer;
 }
 #team-flow-confirm-member:disabled { opacity: .48; cursor: default; }
@@ -489,6 +490,8 @@ html:has(.team-flow-picker[open]) { overflow-y: hidden; }
 }
 
 @media (max-width: 480px) {
+  .team-flow-picker__actions:not([hidden]) { column-gap: 6px; }
+  #team-flow-choice-status { font-size: .7rem; line-height: 1.12; }
   .team-flow-complete__card { padding: 18px; }
   .team-flow-complete__actions button { flex: 1 1 0; padding: 9px 7px; font-size: .72rem; white-space: normal; }
   .team-flow-complete__tasks { gap: 5px; }
@@ -591,4 +594,109 @@ html:has(.team-flow-picker[open]) { overflow-y: hidden; }
   .team-flow-pay[open] { max-height: 96dvh; }
   .team-flow-pay .team-flow-pay__intro, .team-flow-pay__footer { padding: 6px 12px; font-size: .7rem; }
   #team-flow-pay-apply { width: auto; }
+}
+
+/* Общая справка и обязанности участников в обоих тренажёрах. */
+.team-flow-controls .methodology-more {
+  grid-column: 1 / -1;
+  justify-self: end;
+  background: color-mix(in srgb, var(--flow-success) 13%, var(--flow-bg));
+  border-color: color-mix(in srgb, var(--flow-success) 65%, var(--flow-bg));
+  color: color-mix(in srgb, var(--flow-success) 73%, var(--flow-ink));
+  transition: background-color .2s, border-color .2s;
+}
+.team-flow-controls .methodology-more:hover:not(:disabled) {
+  border-color: var(--flow-success);
+  background: color-mix(in srgb, var(--flow-success) 22%, var(--flow-bg));
+}
+.methodology-info {
+  width: min(510px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(82dvh, 710px);
+  padding: 0;
+  overflow: hidden;
+  color: var(--flow-ink);
+  background: var(--flow-surface);
+  border: 1px solid color-mix(in srgb, var(--flow-success) 52%, var(--flow-border));
+  border-radius: 18px;
+}
+.methodology-info[open] { display: flex; flex-direction: column; }
+.methodology-info::backdrop {
+  background: color-mix(in srgb, var(--flow-bg) 46%, transparent);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .methodology-info[open], .methodology-info[open]::backdrop { animation: team-flow-complete-in .2s ease both; }
+}
+.methodology-info .team-flow-article__header { padding: 14px 18px; flex: none; }
+.methodology-info .team-flow-article__header button { cursor: pointer; }
+.methodology-info__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: .88rem;
+  line-height: 1.5;
+  padding: 16px 19px;
+  color: var(--flow-ink);
+}
+.methodology-info__body p { margin: 0 0 .6em; }
+.methodology-info__body :is(h3, h5) { margin: 1em 0 .35em; font: 700 .92rem/1.35 system-ui, sans-serif; word-spacing: normal; }
+.methodology-info__body :is(small, p:last-child) { color: var(--flow-muted); }
+.methodology-info__body a, .methodology-info__body a:hover {
+  padding: 0;
+  background: none;
+  color: var(--flow-test);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.methodology-duties li { display: flex; align-items: flex-start; gap: 12px; }
+.team-flow-article .methodology-duties .team-flow-photo { margin: 2px 0 0; flex: none; width: 38px; height: 38px; }
+.team-flow-article .methodology-duties p { margin: 2px 0 4px; }
+.methodology-duties + p { font-size: .74rem; color: var(--flow-muted); }
+.methodology-duties li > div { min-width: 0; overflow-wrap: anywhere; }
+.methodology-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.methodology-tool { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: .77rem; color: var(--flow-muted); }
+.methodology-tool svg { width: 17px; height: 17px; color: color-mix(in srgb, var(--brand) 83%, var(--flow-ink)); }
+.methodology-duties { padding: 0; margin: 10px 0 0; list-style: none; }
+.methodology-duties li { padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--flow-line) 28%, transparent); }
+
+.methodology-info .team-flow-article__header h4 { white-space: normal; }
+#team-flow .team-flow-article .team-flow-article__content { font-size: .84rem; line-height: 1.45; }
+.team-flow-frame .team-flow-toolbar {
+  bottom: 0;
+  inset-inline: 0;
+  padding: 10px 12px;
+  background: var(--flow-bg);
+  border-top: 1px solid color-mix(in srgb, var(--flow-line) 20%, transparent);
+}
+.team-flow-frame .team-flow-viewport { bottom: var(--toolbar-height, 54px); }
+#team-flow .team-flow-frame .team-flow-article { max-height: calc(100% - var(--toolbar-height, 54px) - 16px); }
+.team-flow-article .team-flow-article__header { flex: none; }
+.team-flow-article .team-flow-article__header h4 { white-space: normal; }
+@container (max-width: 410px) {
+  .hwois-page:not(.methodologies-page) .team-flow-toolbar { padding-inline: 6px; gap: 5px; }
+  .hwois-page:not(.methodologies-page) #team-flow .team-flow-article { max-height: min(47dvh, calc(100% - var(--toolbar-height) - 16px)); }
+}
+.hwois-page:not(.methodologies-page) .team-flow-controls {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: end;
+}
+.hwois-page:not(.methodologies-page) .team-flow-controls:has(#team-flow-pay[hidden]) {
+  grid-template-columns: repeat(2, max-content);
+}
+@container (max-width: 760px) {
+  .hwois-page:not(.methodologies-page) .team-flow-header { display: block; }
+  .hwois-page:not(.methodologies-page) .team-flow-controls {
+    margin-top: 8px;
+    justify-content: start;
+    gap: 5px;
+  }
+  .hwois-page:not(.methodologies-page) .team-flow-controls .methodology-more { justify-self: start; }
+}
+@container (max-width: 410px) {
+  .hwois-page:not(.methodologies-page) .team-flow-controls button { font-size: .71rem; padding: 7px 6px; }
+  .hwois-page:not(.methodologies-page) .team-flow-controls { grid-template-columns: repeat(2, max-content); }
+  .hwois-page:not(.methodologies-page) #team-flow-pay:not([hidden]) { grid-row: 2; grid-column: 2; }
+  .hwois-page:not(.methodologies-page) .team-flow-controls .methodology-more { grid-row: 2; grid-column: 1; }
 }
