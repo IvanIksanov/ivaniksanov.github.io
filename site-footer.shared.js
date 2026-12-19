@@ -16,6 +16,7 @@
     ['Практика', [
       ['practice.html', 'Все задания'],
       ['algorithms.html', 'Алгоритмы'],
+      ['methodologies.html', 'Методологии'],
       ['swagger_api.html', 'API в Swagger'],
       ['loginSandbox.html', 'Форма входа'],
       ['pageBooks.html', 'Книжная полка'],

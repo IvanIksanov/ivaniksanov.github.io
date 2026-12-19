@@ -2,7 +2,7 @@
 // Формулы движения совпадают с картой вопросов; содержимое и допустимую область задаёт страница.
 window.createMapMotion = function createMapMotion({
   viewport, canvas, getContentBounds, onChange, touchPanGain = 1, minScale = .7,
-  maxScale = 1.6, zoomElasticity = 0, getOverview, shouldHandleWheel = () => true
+  maxScale = 1.6, zoomElasticity = 0, getOverview, shouldHandleWheel = () => true, use2d = false
 }) {
   const camera = { x: 0, y: 0, scale: 1 };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,7 +67,9 @@ window.createMapMotion = function createMapMotion({
     return edge + distance / (1 - fraction);
   }
   function draw() {
-    canvas.style.transform = `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})`;
+    canvas.style.transform = use2d
+      ? `translate(${camera.x}px, ${camera.y}px) scale(${camera.scale})`
+      : `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})`;
     onChange?.();
   }
   function stop() {
