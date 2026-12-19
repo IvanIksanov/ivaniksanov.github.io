@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <script src="analytics-consent.shared.js?v=6"></script>
+    <script src="google-tag-manager.shared.js?v=20261027-1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="page-zoom-lock.shared.js?v=2"></script>
+    <title>Выбор направлений QA — собрать свой стек | QAtoDev</title>
+    <meta name="description" content="Выберите направление тестирования и соберите личный план практики. Сравните инструменты для веба, мобильных приложений, API, нагрузки и безопасности.">
+    <script>
+        (function () {
+            let saved;
+            try { saved = localStorage.getItem('theme'); } catch { return; }
+            if (saved === 'dark' || saved === 'light') {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        })();
+    </script>
+    <script src="auth.bootstrap.shared.js?v=8.9.7"></script>
+    <link rel="stylesheet" href="header.css?v=8.9.48">
+    <link rel="stylesheet" href="styles.css?v=20261026-1">
+    <link rel="stylesheet" href="hwois-map.css?v=20261216-3">
+    <link rel="stylesheet" href="roadmap-tree.css?v=40">
+    <link rel="icon" href="img/QAtoDev_small_main.png" sizes="100x100" type="image/png">
+    <script src="favicon.shared.js?v=1"></script>
+    <script src="metrika.shared.js?v=20261027-1"></script>
+    <link rel="canonical" href="https://qatodev.ru/roadmap-tree.html">
+</head>
+<body class="tree-page">
+
+<script src="site-header.shared.js?v=6"></script>
+<main id="qa-tree" class="team-flow-frame">
+    <div class="tree-heading">
+        <div class="tree-intro">
+            <h1>Выбор направлений QA</h1>
+        </div>
+        <div class="tree-actions">
+            <button type="button" id="plan"><svg class="i-copy" aria-hidden="true"><use href="img/roadmap-tree.svg?v=13#copy"/></svg>Мой план <span id="counter">0</span></button>
+        </div>
+    </div>
+    <div class="team-flow-workspace" id="tree-space">
+        <div class="team-flow-viewport" id="tree-viewport" aria-label="Выбор направлений. Перетаскивайте карту или выбирайте этапы клавишей Tab.">
+            <div class="team-flow-canvas" id="tree-canvas"></div>
+        </div>
+    </div>
+    <div class="tree-bottom">
+        <div class="tree-tools">
+            <button id="minus" aria-label="Уменьшить масштаб" data-hint="Уменьшить масштаб карты"><svg><use href="img/roadmap-tree.svg?v=13#minus"/></svg></button>
+            <button id="plus" aria-label="Увеличить масштаб" data-hint="Увеличить масштаб карты"><svg><use href="img/roadmap-tree.svg?v=13#plus"/></svg></button>
+            <button id="fit" aria-label="Центрировать маршрут" data-hint="Центрировать маршрут и показать корень с категориями"><svg><use href="img/roadmap-tree.svg?v=13#focus-2"/></svg></button>
+            <button type="button" id="fullscreen" aria-label="На весь экран" aria-pressed="false" data-hint="Развернуть карту на весь экран"><svg aria-hidden="true"><use href="img/roadmap-tree.svg?v=13#maximize"/></svg></button>
+        </div>
+        <span id="hint" role="status"></span>
+        <button id="reset" aria-label="Сбросить выбор" data-hint="Сбросить выбранные этапы и инструменты"><svg aria-hidden="true"><use href="img/roadmap-tree.svg?v=13#restore"/></svg>Сбросить</button>
+    </div>
+    <dialog id="tree-modal" aria-labelledby="modal-title">
+        <div class="modal-head">
+            <div><small id="modal-label"></small><h2 id="modal-title"></h2></div>
+            <button type="button" id="close" aria-label="Закрыть" autofocus><svg><use href="img/roadmap-tree.svg?v=13#x"/></svg></button>
+        </div>
+        <div id="modal-content"></div>
+        <div id="modal-actions"></div>
+    </dialog>
+</main>
+<script src="map-motion.shared.js?v=20261219-1"></script>
+<script src="roadmap-tree-data.js?v=31"></script>
+<script src="roadmap-tree.js?v=67"></script>
+<script src="header.js?v=8.9.45"></script>
+</body>
+</html>
