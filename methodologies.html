@@ -6,13 +6,13 @@
     <script src="google-tag-manager.shared.js?v=20261027-1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Методологии и практики разработки — тренажёр | QAtoDev</title>
-    <meta name="description" content="Тренажёр по 10 ключевым методологиям и практикам разработки: Waterfall, V-Model, Scrum, Kanban, XP, DevOps, CI/CD, TDD, BDD и Shift Left. Распределите роли по этапам и сравните работу команд на одном примере.">
+    <meta name="description" content="Узнайте методологию, фреймворк или практику по схеме работы команды. 12 заданий с ролями, инструментами и разбором ответов.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:site_name" content="QAtoDev">
     <meta property="og:url" content="https://qatodev.ru/methodologies.html">
     <meta property="og:title" content="Методологии и практики разработки — тренажёр | QAtoDev">
-    <meta property="og:description" content="Соберите команду для этапов Waterfall, V-Model, Scrum, Kanban, XP, DevOps, CI/CD, TDD, BDD и Shift Left.">
+    <meta property="og:description" content="Узнайте методологию, фреймворк или практику по схеме работы команды. 12 заданий с ролями, инструментами и разбором ответов.">
     <meta property="og:image" content="https://qatodev.ru/img/cover/Team_QAtoDev.jpg">
     <meta property="og:image:width" content="1672">
     <meta property="og:image:height" content="941">
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="header.css?v=8.9.48">
     <link rel="stylesheet" href="styles.css?v=20261026-1">
     <link rel="stylesheet" href="hwois-map.css?v=20261216-3">
-    <link rel="stylesheet" href="methodologies.css?v=15">
+    <link rel="stylesheet" href="methodologies.css?v=24">
     <link rel="icon" href="img/QAtoDev_small_main.png" sizes="100x100" type="image/png">
     <script src="favicon.shared.js?v=1"></script>
     <script src="metrika.shared.js?v=20261027-1"></script>
@@ -40,19 +40,64 @@
 <script src="site-header.shared.js?v=4"></script>
 <h1 class="hwois-page-title">Методологии и практики разработки</h1>
 
-<div id="team-data"></div>
 <script src="team-roles.shared.js?v=1"></script>
-<script>window.QAToDevTeamRoles.mount('#team-data');</script>
-
-<div id="team-flow-mount"></div>
 <script src="team-flow-frame.shared.js?v=3"></script>
-<script>
-    window.QAToDevTeamFlowFrame.render(document.getElementById('team-flow-mount'), {
-        title: 'Методологии и практики разработки',
-        scenario: 'Выберите задание и соберите команду для этапов методологии.',
-        showPay: false
-    });
-</script>
+<div id="team-flow-mount">
+<section id="team-flow" class="article" aria-labelledby="team-flow-title">
+    <div class="team-flow-frame">
+        <div class="team-flow-header">
+            <div aria-live="polite">
+                <h3 id="team-flow-title"></h3>
+                <p id="team-flow-scenario"></p>
+            </div>
+            <div class="team-flow-controls">
+                <button id="methodology-mode" type="button" hidden></button>
+                <button id="team-flow-reset" type="button" hidden>Пройти ещё раз</button>
+            </div>
+        </div>
+        <div class="team-flow-workspace">
+            <div class="team-flow-viewport" id="team-flow-viewport" tabindex="0" aria-label="Карта этапов разработки. Нажмите на карту, чтобы управлять её прокруткой, или перетаскивайте для перемещения">
+                <div class="team-flow-canvas" id="team-flow-canvas">
+                    <svg class="team-flow-lines" id="team-flow-lines" aria-hidden="true"></svg>
+                    <div id="team-flow-nodes"></div>
+                </div>
+            </div>
+            <div class="team-flow-toolbar">
+                <div class="team-flow-zoom" aria-label="Масштаб и размер карты">
+                    <button type="button" id="team-flow-zoom-out" aria-label="Уменьшить карту" data-flow-icon="minus"></button>
+                    <button type="button" id="team-flow-zoom-in" aria-label="Увеличить карту" data-flow-icon="plus"></button>
+                    <button type="button" id="team-flow-fullscreen" aria-label="На весь экран" title="На весь экран" aria-pressed="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path class="expand" d="M14 10 21 3m-7 0h7v7M10 14 3 21m7 0H3v-7"/>
+                            <path class="collapse" d="M21 3 14 10m7 0h-7V3M3 21l7-7m-7 0h7v7"/>
+                        </svg>
+                    </button>
+                </div>
+                <button type="button" id="quiz-check" disabled>Проверить</button>
+                <div class="team-flow-tasks" id="team-flow-tasks" role="group" aria-label="Выбрать схему"></div>
+            </div>
+            <aside class="team-flow-article" id="team-flow-article" aria-label="Подробности выбранного элемента" hidden>
+                <div class="team-flow-article__header">
+                    <h4 id="team-flow-article-title"></h4>
+                    <button id="team-flow-article-close" type="button" aria-label="Закрыть подробности" data-flow-icon="close"></button>
+                </div>
+                <div id="team-flow-article-content" class="team-flow-article__content"></div>
+            </aside>
+        </div>
+        <div class="quiz-panel">
+            <div class="quiz-options" role="group" aria-label="Варианты ответа"></div>
+        </div>
+    </div>
+</section>
+</div>
+
+<dialog class="methodology-info" id="methodology-hint" aria-labelledby="methodology-hint-title" aria-describedby="methodology-hint-text">
+    <div class="team-flow-article__header">
+        <h4 id="methodology-hint-title">Подсказка</h4>
+        <button type="button" aria-label="Закрыть подсказку" data-flow-icon="close" autofocus></button>
+    </div>
+    <div class="methodology-info__body" id="methodology-hint-text" tabindex="0"></div>
+</dialog>
 
 <dialog class="methodology-info" id="methodology-info" aria-labelledby="methodology-info-title">
     <div class="team-flow-article__header">
@@ -60,6 +105,8 @@
         <button type="button" aria-label="Закрыть справку" data-flow-icon="close" autofocus></button>
     </div>
     <div class="methodology-info__body" tabindex="0">
+        <span class="team-topic-chip" id="methodology-category"></span>
+        <p id="methodology-term"></p>
         <p id="methodology-principle"></p>
         <p id="methodology-rhythm"></p>
         <dl class="methodology-terms" data-methods="waterfall agile-scrum kanban">
@@ -82,21 +129,39 @@
             <dt>D · Логика модуля → Модульные тесты</dt>
             <dd>Что делает функция при втором нажатии? Находит уже созданную заявку по этому заказу. Новую не создаёт.</dd>
         </dl>
+        <p id="methodology-start"></p>
         <p id="methodology-example"></p>
         <dl class="methodology-terms" data-methods="agile-scrum" hidden>
             <dt>Кто участвует в Daily Scrum?</dt>
-            <dd>Все, кто вместе создаёт готовую часть продукта, в Scrum называются Developers. Сюда могут входить тестировщики, аналитики и специалисты по выпуску. Если владелец продукта или Scrum-мастер сами работают над задачами спринта, они тоже участвуют как Developers.</dd>
+            <dd>В Scrum слово Developers («разработчики») означает всех, кто вместе создаёт готовую часть продукта. Сюда могут входить тестировщики, аналитики и специалисты по выпуску. Если владелец продукта или Scrum-мастер сами работают над задачами спринта, они тоже участвуют во встрече.</dd>
             <dt>А если есть другие созвоны?</dt>
-            <dd>Например, после Daily тестировщики отдельно разбирают сценарии возврата, а разработчики обсуждают работу платёжного сервиса. По понедельникам и средам вся проектная группа может встречаться с поддержкой. У этих встреч свой график. Daily Scrum по-прежнему проходит каждый рабочий день.</dd>
+            <dd>Например, после ежедневной встречи тестировщики отдельно разбирают сценарии возврата, а разработчики обсуждают работу платёжного сервиса. По понедельникам и средам вся проектная группа может встречаться с поддержкой. У этих встреч свой график. Daily Scrum по-прежнему проходит каждый рабочий день.</dd>
         </dl>
+        <details class="methodology-terms" data-methods="agile-scrum bdd" hidden>
+            <summary>Как связаны сценарии поведения и критерии готовности?</summary>
+            <p>BDD (Behavior-Driven Development — разработка на основе поведения системы) помогает описать ожидаемый результат на примере. Покупатель дважды нажал «Вернуть» и получил одну выплату.</p>
+            <p>DoR (Definition of Ready — критерии готовности задачи к работе) отвечает на вопрос «Можем начинать?». Например, команда договорилась о поведении кнопки при повторном нажатии.</p>
+            <p>DoD (Definition of Done — критерии готовности результата) отвечает на вопрос «Выполнены ли общие требования к качеству?». Например, все обязательные проверки прошли, включая тест на двойную выплату.</p>
+            <p>Оба набора критериев существуют отдельно от BDD. В Scrum обязательны критерии готовности результата. Критерии для начала работы команда может ввести по своему усмотрению.</p>
+            <a href="https://www.scrum.org/node/80590" target="_blank" rel="noopener noreferrer">О критериях готовности на Scrum.org ↗</a>
+        </details>
         <h5>Как связаны подходы</h5>
         <p id="methodology-relation"></p>
-        <button id="methodology-related" type="button"></button>
         <div id="methodology-cases">
+        <article data-methods="pi-planning">
+            <h3>Сбер · Как увидеть зависимости между командами</h3>
+            <p>При переходе на удалённое планирование команды Сбера перенесли связи между задачами с большой доски в таблицу. После обсуждения целей и рисков участники голосовали за то, насколько они уверены в плане.</p>
+            <a href="https://habr.com/ru/companies/sberbank/articles/552526/" target="_blank" rel="noopener noreferrer">Как проходило планирование в Сбере ↗</a>
+        </article>
+        <article data-methods="ab-test">
+            <h3>Т-Банк · Что делать, если метрик несколько</h3>
+            <p>Выручка может вырасти, а доля покупателей снизиться. Команда Т-Банка объясняет, как заранее договориться о том, при каком сочетании результатов стоит выпускать изменение.</p>
+            <a href="https://habr.com/ru/companies/tbank/articles/1089482/" target="_blank" rel="noopener noreferrer">Как оценивают эксперименты в Т-Банке ↗</a>
+        </article>
         <article data-methods="ci-cd">
             <h3>Сбер · До выхода в прод</h3>
             <p>В учебной схеме Сбербанка после сборки и модульных тестов версия проходит системные и интеграционные проверки, нагрузочные испытания и проверки безопасности. Затем дистрибутив регистрируют и разворачивают в рабочей среде.</p>
-            <p>Статический анализ (SAST) изучает код без запуска. Динамический анализ (DAST) проверяет работающее приложение. Эти проверки дополняют друг друга.</p>
+            <p>SAST (Static Application Security Testing — статическая проверка безопасности приложения) позволяет изучить код без запуска. DAST (Dynamic Application Security Testing — динамическая проверка безопасности приложения) проводят на работающем приложении. Эти проверки дополняют друг друга.</p>
             <small>Учебный слайд «Модель DevOps Сбербанка». Порядок этапов зависит от проекта.</small>
         </article>
         <article data-methods="ci-cd ci-cd-auto">
@@ -110,8 +175,6 @@
             <a href="https://habr.com/ru/companies/avito/articles/762160/" target="_blank" rel="noopener noreferrer">Как устроена платформа Авито ↗</a>
         </article>
         </div>
-        <h5>Как работать с картой</h5>
-        <p>Нажмите на этап, чтобы узнать, кто за что отвечает. Через «+» назначайте людей в любом порядке. «Показать роли» откроет пример расстановки, сохранив ваш ответ.</p>
         <p>Роли и инструменты подобраны для этой задачи. В других командах обязанности могут распределяться иначе.</p>
     </div>
 </dialog>
@@ -137,8 +200,8 @@
 </script>
 
 <script src="map-motion.shared.js?v=20261215-2"></script>
-<script src="methodologies-data.js?v=16"></script>
-<script src="methodologies.js?v=20"></script>
+<script src="methodologies-data.js?v=21"></script>
+<script src="methodologies.js?v=25"></script>
 <script src="header.js?v=8.9.45"></script>
 </body>
 </html>
